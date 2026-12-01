@@ -1,0 +1,18 @@
+:root {
+  /* Color Palette */
+  --paper: #0B0F17;        /* Obsidian Root — Primary dark canvas */
+  --ink: #F8FAFC;          /* Terminal White — Primary headlines & light canvas */
+  --ink-secondary: #CBD5E1;
+  --mute: #94A3B8;
+  --hair: #1E293B;         /* Bus Slate — Hairline rules & secondary UI */
+  --accent: #00E5FF;       /* Kernel Cyan — Primary brand mark & active paths */
+  --accent-text: #7DF9FF;  /* High-contrast cyan text on Obsidian */
+  --accent-light-bg: #007799; /* Deepened cyan for light-background documents */
+  --success: #10B981;      /* Daemon Mint — Healthy state & verified checks */
+  --success-text: #6EE7B7;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

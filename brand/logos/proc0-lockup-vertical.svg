@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <title>Process Zero (proc0) — Vertical Dark Lockup</title>
+  <rect width="180" height="180" fill="#0B0F17"/>
+  <!-- Centered process-tree mark -->
+  <circle cx="90" cy="48" r="14" stroke="#00E5FF" stroke-width="6.5"/>
+  <path d="M90 62.5V96" stroke="#00E5FF" stroke-width="4" stroke-linecap="square"/>
+  <path d="M90 69L62 89V96" stroke="#00E5FF" stroke-width="4" stroke-linecap="square"/>
+  <path d="M90 69L118 89V96" stroke="#00E5FF" stroke-width="4" stroke-linecap="square"/>
+  <rect x="56" y="96" width="12" height="12" fill="#00E5FF"/>
+  <rect x="84" y="96" width="12" height="12" fill="#00E5FF"/>
+  <rect x="112" y="96" width="12" height="12" fill="#00E5FF"/>
+  <!-- Centered wordmark -->
+  <text x="90" y="144" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="30" font-weight="600" letter-spacing="-0.01em">proc<tspan fill="#00E5FF">0</tspan></text>
+  <text x="90" y="162" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="0.14em">PROCESS ZERO</text>
+</svg>

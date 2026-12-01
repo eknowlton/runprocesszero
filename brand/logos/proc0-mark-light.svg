@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Process Zero (proc0) — Light Process-Tree Mark</title>
+  <rect width="64" height="64" fill="#F8FAFC"/>
+  <!-- Solid dark root node matching proc0-icon-light.jpg -->
+  <circle cx="32" cy="18" r="9.5" fill="#0B0F17"/>
+  <!-- Branches in deepened cyan (#007799) for light backgrounds -->
+  <path d="M32 27.5V46" stroke="#007799" stroke-width="3.2" stroke-linecap="square"/>
+  <path d="M26 25.5L16 38V46" stroke="#007799" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M38 25.5L48 38V46" stroke="#007799" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Child nodes -->
+  <rect x="11.5" y="46" width="9" height="9" fill="#007799"/>
+  <rect x="27.5" y="46" width="9" height="9" fill="#007799"/>
+  <rect x="43.5" y="46" width="9" height="9" fill="#007799"/>
+</svg>

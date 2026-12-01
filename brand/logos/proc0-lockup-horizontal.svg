@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="260" height="72" fill="none">
+  <title>Process Zero (proc0) — Horizontal Dark Lockup</title>
+  <rect width="260" height="72" fill="#0B0F17"/>
+  <!-- Process-tree mark -->
+  <circle cx="36" cy="21" r="8" stroke="#00E5FF" stroke-width="4"/>
+  <path d="M36 29.5V48" stroke="#00E5FF" stroke-width="2.8" stroke-linecap="square"/>
+  <path d="M36 33L20 44V48" stroke="#00E5FF" stroke-width="2.8" stroke-linecap="square"/>
+  <path d="M36 33L52 44V48" stroke="#00E5FF" stroke-width="2.8" stroke-linecap="square"/>
+  <rect x="16" y="48" width="8" height="8" fill="#00E5FF"/>
+  <rect x="32" y="48" width="8" height="8" fill="#00E5FF"/>
+  <rect x="48" y="48" width="8" height="8" fill="#00E5FF"/>
+  <!-- Monospace wordmark with slashed 0 -->
+  <text x="78" y="45" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="34" font-weight="600" letter-spacing="-0.02em">proc<tspan fill="#00E5FF">0</tspan></text>
+  <line x1="168" y1="39" x2="177" y2="27" stroke="#00E5FF" stroke-width="2.4"/>
+  <text x="192" y="42" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="11" font-weight="500" letter-spacing="0.06em">PROCESS</text>
+  <text x="192" y="54" fill="#94A3B8" font-family="'Inter', sans-serif" font-size="11" font-weight="500" letter-spacing="0.06em">ZERO</text>
+</svg>

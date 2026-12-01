@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Process Zero (proc0) — Dark Process-Tree Mark</title>
+  <rect width="64" height="64" fill="#0B0F17"/>
+  <!-- Root process ring -->
+  <circle cx="32" cy="18" r="8.5" stroke="#00E5FF" stroke-width="4.5"/>
+  <!-- Vertical trunk -->
+  <path d="M32 27.5V46" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="square"/>
+  <!-- Left & right 45-deg child process branches -->
+  <path d="M32 31L16 42.5V46" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 31L48 42.5V46" stroke="#00E5FF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Three child nodes: sec / net / sys -->
+  <rect x="11.5" y="46" width="9" height="9" fill="#00E5FF"/>
+  <rect x="27.5" y="46" width="9" height="9" fill="#00E5FF"/>
+  <rect x="43.5" y="46" width="9" height="9" fill="#00E5FF"/>
+</svg>
