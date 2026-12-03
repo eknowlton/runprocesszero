@@ -76,7 +76,8 @@ export async function POST(request: NextRequest) {
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
   const toEmail = process.env.CONTACT_TO_EMAIL || "hello@runprocesszero.com";
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL || "Process Zero <noreply@runprocesszero.com>";
+    process.env.CONTACT_FROM_EMAIL ||
+    "Process Zero <noreply@runprocesszero.01a.in>";
 
   let delivered = false;
   const errors: string[] = [];

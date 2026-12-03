@@ -5,6 +5,9 @@
   "upload_source_maps": true,
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "CONTACT_FROM_EMAIL": "Process Zero <noreply@runprocesszero.01a.in>"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
