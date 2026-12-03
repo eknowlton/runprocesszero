@@ -40,7 +40,7 @@ The workflow builds and deploys using the OpenNext Cloudflare adapter. You can a
 
 ## Contact form email
 
-The contact API sends submissions through Resend when `RESEND_API_KEY` is configured as a secret on the `runprocesszero-landing` Worker. The current Worker has no `RESEND_API_KEY` secret configured, so Resend delivery is not active.
+The contact API sends submissions through Resend when `RESEND_API_KEY` is configured as a secret on the `runprocesszero-landing` Worker. Configure it as a Worker secret, not a plaintext variable.
 
 From this directory, add the key securely with Wrangler:
 
@@ -49,5 +49,7 @@ npx wrangler secret put RESEND_API_KEY --name runprocesszero-landing
 ```
 
 Use a Resend API key that can send mail, and make sure the sender domain is verified in Resend. The default recipient is `hello@runprocesszero.com` and the default sender is `Process Zero <noreply@runprocesszero.com>`. To change either address, set the Worker variables `CONTACT_TO_EMAIL` or `CONTACT_FROM_EMAIL`. `CONTACT_WEBHOOK_URL` is an optional additional delivery target.
+
+If a Resend key was previously stored as a plaintext variable, revoke it in Resend, delete that variable from the Worker, and add a newly generated key as a secret.
 
 Keep the Resend key in the Cloudflare Worker secret store, not in GitHub Actions or a checked-in environment file. GitHub Actions only needs the Cloudflare deployment credentials listed above.

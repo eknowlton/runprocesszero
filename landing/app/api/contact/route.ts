@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
 
   let delivered = false;
   const errors: string[] = [];
+  const deliveryErrors: string[] = [];
 
   if (resendApiKey) {
     try {
@@ -101,10 +102,13 @@ export async function POST(request: NextRequest) {
       if (res.ok) {
         delivered = true;
       } else {
-        errors.push(`Resend HTTP ${res.status}`);
+        const error = `Resend HTTP ${res.status}`;
+        errors.push(error);
+        deliveryErrors.push(error);
       }
     } catch (err) {
       errors.push(err instanceof Error ? err.message : "Resend request failed");
+      deliveryErrors.push("Resend request failed; check Worker logs.");
     }
   }
 
@@ -132,10 +136,13 @@ export async function POST(request: NextRequest) {
       if (res.ok) {
         delivered = true;
       } else {
-        errors.push(`Webhook HTTP ${res.status}`);
+        const error = `Webhook HTTP ${res.status}`;
+        errors.push(error);
+        deliveryErrors.push(error);
       }
     } catch (err) {
       errors.push(err instanceof Error ? err.message : "Webhook request failed");
+      deliveryErrors.push("Webhook request failed; check Worker logs.");
     }
   }
 
@@ -143,9 +150,21 @@ export async function POST(request: NextRequest) {
     console.error("[proc0/contact] delivery failed:", errors.join("; "));
   }
 
-  return NextResponse.json({
-    ok: true,
-    delivered,
-    mode: delivered ? "delivered" : "prepared",
-  });
+  const deliveryError = delivered
+    ? undefined
+    : deliveryErrors.length > 0
+      ? deliveryErrors.join("; ")
+      : "No email delivery provider is configured.";
+  const status = delivered ? 200 : errors.length > 0 ? 502 : 503;
+
+  return NextResponse.json(
+    {
+      ok: delivered,
+      requestValid: true,
+      delivered,
+      mode: delivered ? "delivered" : "prepared",
+      ...(deliveryError ? { deliveryError } : {}),
+    },
+    { status }
+  );
 }

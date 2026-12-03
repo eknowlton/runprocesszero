@@ -33,6 +33,7 @@ export function ContactForm({
   const [error, setError] = useState("");
   const [result, setResult] = useState<{
     delivered: boolean;
+    deliveryError?: string;
     plainSummary: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -88,21 +89,25 @@ export function ContactForm({
       });
       const data = (await res.json()) as {
         ok?: boolean;
+        requestValid?: boolean;
         delivered?: boolean;
+        deliveryError?: string;
         error?: string;
       };
-      if (!res.ok || !data.ok) {
+      if (!data.requestValid) {
         setError(data.error || "Unable to prepare your request. Please email hello@runprocesszero.com directly.");
         return;
       }
       setResult({
         delivered: Boolean(data.delivered),
+        deliveryError: data.deliveryError,
         plainSummary: summary,
       });
     } catch {
       // Fall back cleanly to prepared mailto brief if network drops.
       setResult({
         delivered: false,
+        deliveryError: "The server connection failed; delivery could not be confirmed.",
         plainSummary: summary,
       });
     } finally {
@@ -131,7 +136,7 @@ export function ContactForm({
         <p className="font-mono text-xs uppercase tracking-wider text-success-text font-semibold">
           {result.delivered
             ? "[OK] Request Received by Process Zero"
-            : "[OK] Init Checkup Brief Ready"}
+            : "[NOT DELIVERED] Init Checkup Brief Ready"}
         </p>
         <h3 className="mt-2 font-display text-xl font-semibold text-ink">
           {result.delivered
@@ -141,8 +146,13 @@ export function ContactForm({
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
           {result.delivered
             ? "Expect a direct, plain-English reply from Ethan Knowlton within one business day—no call centers or sales scripts."
-            : "Click below to send this pre-filled summary directly from your email app to hello@runprocesszero.com, or copy it to paste into any message."}
+            : "Automated delivery was not confirmed. Use the email-app button below to send this pre-filled summary to hello@runprocesszero.com, or copy it into any message."}
         </p>
+        {!result.delivered && result.deliveryError && (
+          <p role="status" className="mt-3 text-sm text-rose-300">
+            Delivery detail: {result.deliveryError}
+          </p>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-3">
           <a
