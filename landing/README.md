@@ -37,3 +37,17 @@ The GitHub Actions workflow deploys this app to Cloudflare Workers on pushes to 
 - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID
 
 The workflow builds and deploys using the OpenNext Cloudflare adapter. You can also deploy locally from this directory with `npm run deploy` after authenticating Wrangler with the same Cloudflare account.
+
+## Contact form email
+
+The contact API sends submissions through Resend when `RESEND_API_KEY` is configured as a secret on the `runprocesszero-landing` Worker. The current Worker has no `RESEND_API_KEY` secret configured, so Resend delivery is not active.
+
+From this directory, add the key securely with Wrangler:
+
+```bash
+npx wrangler secret put RESEND_API_KEY --name runprocesszero-landing
+```
+
+Use a Resend API key that can send mail, and make sure the sender domain is verified in Resend. The default recipient is `hello@runprocesszero.com` and the default sender is `Process Zero <noreply@runprocesszero.com>`. To change either address, set the Worker variables `CONTACT_TO_EMAIL` or `CONTACT_FROM_EMAIL`. `CONTACT_WEBHOOK_URL` is an optional additional delivery target.
+
+Keep the Resend key in the Cloudflare Worker secret store, not in GitHub Actions or a checked-in environment file. GitHub Actions only needs the Cloudflare deployment credentials listed above.

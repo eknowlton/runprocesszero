@@ -1,62 +1,167 @@
 "use client";
 
 import { useState } from "react";
+import {
+  useCheckupContext,
+  type InquiryTopic,
+} from "@/components/CheckupContext";
 
-type InquiryTopic =
-  | "Init Checkup (IT + Security + Web)"
-  | "Cyber Insurance Readiness (proc0/sec)"
-  | "Office Network & Hardware (proc0/net)"
-  | "Website Care or Build (proc0/sys)";
+const TOPICS: InquiryTopic[] = [
+  "Init Checkup (IT + Security + Web)",
+  "Cyber Insurance Readiness (proc0/sec)",
+  "Office Network & Hardware (proc0/net)",
+  "Website Care or Build (proc0/sys)",
+  "Insurance Broker Partnership",
+];
 
-export function ContactForm() {
+export function ContactForm({
+  defaultTopic = "Init Checkup (IT + Security + Web)",
+}: {
+  defaultTopic?: InquiryTopic;
+}) {
+  const checkupCtx = useCheckupContext();
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [area, setArea] = useState("Syracuse Metro");
   const [seats, setSeats] = useState("5–15 seats");
-  const [topic, setTopic] = useState<InquiryTopic>(
-    "Init Checkup (IT + Security + Web)"
-  );
+  const [selectedTopic, setSelectedTopic] = useState<InquiryTopic>(defaultTopic);
   const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<{
+    delivered: boolean;
+    plainSummary: string;
+  } | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitted(true);
+  const activeTopic = checkupCtx?.preferredTopic ?? selectedTopic;
+  const attachedDiagnostics = [
+    checkupCtx?.domainSummary,
+    checkupCtx?.checklistSummary,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  function buildPlainSummary() {
+    return [
+      `Name: ${name}`,
+      `Company: ${company}`,
+      `Email: ${email}`,
+      ...(phone ? [`Phone: ${phone}`] : []),
+      `Area: ${area}`,
+      `Team Size: ${seats}`,
+      `Focus: ${activeTopic}`,
+      "",
+      "Notes:",
+      notes || "(None provided)",
+      ...(attachedDiagnostics
+        ? ["", "Attached Diagnostics:", attachedDiagnostics]
+        : []),
+    ].join("\n");
   }
 
-  if (submitted) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError("");
+
+    const summary = buildPlainSummary();
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          company,
+          email,
+          phone,
+          area,
+          seats,
+          topic: activeTopic,
+          notes,
+          attachedDiagnostics,
+          website_url: honeypot,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        delivered?: boolean;
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Unable to prepare your request. Please email hello@runprocesszero.com directly.");
+        return;
+      }
+      setResult({
+        delivered: Boolean(data.delivered),
+        plainSummary: summary,
+      });
+    } catch {
+      // Fall back cleanly to prepared mailto brief if network drops.
+      setResult({
+        delivered: false,
+        plainSummary: summary,
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleCopy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  if (result) {
     const mailtoSubject = encodeURIComponent(
-      `[proc0 Init Checkup] ${company || name} — ${topic}`
+      `[proc0] ${company || name} — ${activeTopic}`
     );
-    const mailtoBody = encodeURIComponent(
-      `Name: ${name}\nCompany: ${company}\nArea: ${area}\nTeam Size: ${seats}\nFocus: ${topic}\n\nNotes:\n${notes}`
-    );
+    const mailtoBody = encodeURIComponent(result.plainSummary);
 
     return (
       <div className="border border-success bg-surface p-6 sm:p-8">
         <p className="font-mono text-xs uppercase tracking-wider text-success-text font-semibold">
-          [OK] Init Checkup Request Prepared
+          {result.delivered
+            ? "[OK] Request Received by Process Zero"
+            : "[OK] Init Checkup Brief Ready"}
         </p>
         <h3 className="mt-2 font-display text-xl font-semibold text-ink">
-          Thanks, {name || "neighbor"}.
+          {result.delivered
+            ? `Thanks, ${name || "neighbor"} — Ethan has your note.`
+            : `Thanks, ${name || "neighbor"} — send your brief with one click.`}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-          This starter site doesn&apos;t have an outbound mail backend wired up
-          yet. Click below to send this pre-filled note directly in your email
-          app, or call/text directly.
+          {result.delivered
+            ? "Expect a direct, plain-English reply from Ethan Knowlton within one business day—no call centers or sales scripts."
+            : "Click below to send this pre-filled summary directly from your email app to hello@runprocesszero.com, or copy it to paste into any message."}
         </p>
+
         <div className="mt-5 flex flex-wrap gap-3">
           <a
             href={`mailto:hello@runprocesszero.com?subject=${mailtoSubject}&body=${mailtoBody}`}
             className="inline-flex items-center justify-center bg-accent px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text"
           >
-            Open in Email App
+            {result.delivered ? "Send Additional Note via Email" : "Open in Email App"}
           </a>
           <button
             type="button"
-            onClick={() => setSubmitted(false)}
+            onClick={() => void handleCopy(result.plainSummary)}
             className="inline-flex items-center justify-center border border-hair bg-paper px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-mute cursor-pointer"
+          >
+            {copied ? "Copied Brief ✓" : "Copy Brief"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setResult(null)}
+            className="inline-flex items-center justify-center border border-hair bg-paper px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-mute cursor-pointer"
           >
             Edit Details
           </button>
@@ -70,6 +175,39 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="border border-hair bg-surface p-6 sm:p-8 space-y-5"
     >
+      {/* Honeypot */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website-url">Website URL</label>
+        <input
+          id="contact-website-url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      {attachedDiagnostics && (
+        <div className="border border-accent/50 bg-paper p-4">
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-mono text-xs uppercase tracking-wider text-accent-text font-semibold">
+              [ATTACHED] Pre-Checkup Findings Included
+            </span>
+            <button
+              type="button"
+              onClick={() => checkupCtx?.clearAttachments()}
+              className="font-mono text-xs text-mute hover:text-ink cursor-pointer"
+            >
+              Remove
+            </button>
+          </div>
+          <pre className="mt-2 max-h-28 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-ink-secondary">
+            {attachedDiagnostics}
+          </pre>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
@@ -107,7 +245,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-email"
@@ -125,6 +263,25 @@ export function ContactForm() {
             className="mt-1.5 w-full border border-hair bg-paper px-3 py-2 text-sm text-ink placeholder:text-mute/60 focus:border-accent focus:outline-none"
           />
         </div>
+        <div>
+          <label
+            htmlFor="contact-phone"
+            className="block font-mono text-xs uppercase tracking-wider text-mute"
+          >
+            Phone <span className="normal-case text-mute/70">(optional)</span>
+          </label>
+          <input
+            id="contact-phone"
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="(315) 555-0199"
+            className="mt-1.5 w-full border border-hair bg-paper px-3 py-2 text-sm text-ink placeholder:text-mute/60 focus:border-accent focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-area"
@@ -162,6 +319,7 @@ export function ContactForm() {
             <option>5–15 seats</option>
             <option>16–35 seats</option>
             <option>36–50 seats</option>
+            <option>Broker / Partner Referral</option>
           </select>
         </div>
       </div>
@@ -171,20 +329,16 @@ export function ContactForm() {
           Where should we start?
         </span>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {(
-            [
-              "Init Checkup (IT + Security + Web)",
-              "Cyber Insurance Readiness (proc0/sec)",
-              "Office Network & Hardware (proc0/net)",
-              "Website Care or Build (proc0/sys)",
-            ] as const
-          ).map((option) => (
+          {TOPICS.map((option) => (
             <button
               key={option}
               type="button"
-              onClick={() => setTopic(option)}
+              onClick={() => {
+                setSelectedTopic(option);
+                checkupCtx?.setPreferredTopic(option);
+              }}
               className={`border px-3 py-2 text-left text-sm transition-colors cursor-pointer ${
-                topic === option
+                activeTopic === option
                   ? "border-accent bg-accent/10 text-accent-text font-medium"
                   : "border-hair bg-paper text-ink-secondary hover:border-mute"
               }`}
@@ -213,15 +367,25 @@ export function ContactForm() {
         />
       </div>
 
+      {error && (
+        <div
+          role="alert"
+          className="border border-rose-400/50 bg-paper px-3 py-2.5 text-sm text-rose-300"
+        >
+          {error}
+        </div>
+      )}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-1">
         <button
           type="submit"
-          className="inline-flex items-center justify-center bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text cursor-pointer"
+          disabled={submitting}
+          className="inline-flex items-center justify-center bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text disabled:opacity-60 cursor-pointer"
         >
-          Request Init Checkup
+          {submitting ? "Preparing Request..." : "Request Init Checkup"}
         </button>
         <p className="font-mono text-xs text-mute">
-          Direct reply within 1 business day. Zero call centers.
+          Direct reply from Ethan within 1 business day. Zero call centers.
         </p>
       </div>
     </form>

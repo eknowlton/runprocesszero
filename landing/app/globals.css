@@ -44,3 +44,23 @@ body {
   background-color: #00e5ff;
   color: #0b0f17;
 }
+
+@media print {
+  :root {
+    --paper: #ffffff;
+    --surface: #f8fafc;
+    --ink: #0b0f17;
+    --ink-secondary: #334155;
+    --mute: #475569;
+    --hair: #cbd5e1;
+    --accent: #007799;
+    --accent-text: #007799;
+    --success: #047857;
+    --success-text: #047857;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0b0f17;
+  }
+}

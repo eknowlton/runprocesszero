@@ -35,5 +35,5 @@ Process Zero (`proc0`) | `[Phone]` | `runprocesszero.com`
 
 ## Quick Talking Points for the Call
 - **Fast turnaround:** Can usually run an **Init Checkup** on an SMB's M365 + endpoints + backups in 48 hours and deploy MFA/EDR/backups within 1–2 weeks so the policy can bind.
-- **No minimums trap:** Big regional MSPs often turn away 5-to-15 person offices; `proc0` works comfortably down to \$500/mo retainers.
+- **No minimums trap:** Big regional MSPs often turn away 5-to-15 person offices; `proc0` works comfortably down to \$350/mo retainers.
 - **Extra underwriting win:** **`proc0/sys`** cleans up messy DNS/SPF/DKIM email records and expired SSL certificates at the same time—items automated carrier scans frequently flag.

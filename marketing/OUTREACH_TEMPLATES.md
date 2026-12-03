@@ -61,7 +61,7 @@ Thanks for letting me take a look at your setup today. As promised, here is the 
 2. **`proc0/sec`:** `[e.g., No automated cloud backup running on SharePoint/OneDrive]`
 3. **`proc0/sys`:** `[e.g., Website SSL/plugins are 18 months behind]`
 
-I attached a simple one-page quote showing both the **Essentials** option (remote IT + security) and the **All-Inclusive** option (adds on-site support, backups, and website care). Take a look whenever you have a minute, and let me know if you want to tweak anything.
+I attached a simple one-page quote showing both the **Essentials** option (everything needed day-to-day: remote IT, EDR, MFA, cloud backups & insurance basics) and the **All-Inclusive** option (adds on-site support, 24/7 MDR, and website care). Take a look whenever you have a minute, and let me know if you want to tweak anything.
 
 Best,  
 `[Your Name]`  

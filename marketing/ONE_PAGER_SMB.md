@@ -28,12 +28,12 @@ Most small and mid-sized businesses (5–50 seats) end up juggling three disconn
 
 | Plan | Best For | Rate | What's Included |
 | :--- | :--- | :--- | :--- |
-| **Init Checkup** *(Entry)* | Any office wanting a clear baseline before committing | **Free – \$250 flat** *(credited to Month 1)* | Plain-English review of M365 security, backups, firewall/Wi-Fi, and website/DNS with prioritized quick wins |
-| **Essentials** | Offices of 5–15 seats needing steady remote support | **\$125 / user / mo** | Remote helpdesk, automated patching, managed EDR antivirus, M365 email security, network monitoring |
-| **All-Inclusive** | Growing SMBs wanting IT + on-site + web covered | **\$160 / user / mo** | Everything in Essentials + on-site support (PCs, printers, networking), 24/7 MDR, managed backups, cyber insurance readiness, and website hosting & monthly edits |
-| **Web / Sys Retainer** | Standalone website & cloud care | **\$175 – \$350 / mo** | Managed hosting, SSL, daily backups, uptime monitoring, and 1–2 hours of monthly site/automation updates |
+| **Init Checkup** *(Entry)* | Any office wanting a clear baseline before committing | **Free – \$150 flat** *(credited to Month 1)* | Plain-English review of M365 security, backups, firewall/Wi-Fi, and website/DNS with prioritized quick wins |
+| **Essentials** | Small offices wanting every daily IT & security essential (short of web or on-site retainers) | **\$95 / user / mo** | Remote helpdesk (PCs, M365, printers), automated patching, managed EDR antivirus, MFA & email security (SPF/DKIM/DMARC), automated M365/Google Workspace cloud backups, firewall/Wi-Fi monitoring, and cyber insurance readiness basics |
+| **All-Inclusive** | Growing SMBs wanting IT + on-site + web covered | **\$135 / user / mo** | Everything in Essentials + priority on-site support (PCs, printers, networking), 24/7 MDR, off-site server backups, full cyber insurance underwriting assistance, and website hosting & monthly edits |
+| **Web / Sys Retainer** | Standalone website & cloud care | **\$125 – \$275 / mo** | Managed hosting, SSL, daily backups, uptime monitoring, and 1–2 hours of monthly site/automation updates (new builds from \$1,800+) |
 
-*Minimum monthly retainer: \$500/month. Physical replacement parts, toner, and new hardware are billed separately. Non-contract hourly rate: \$115/hr (North Country) / \$145/hr (Syracuse Metro).*
+*Minimum monthly retainer: \$350/month. Physical replacement parts, toner, and new hardware are billed separately. Non-contract hourly rate: \$95/hr (North Country) / \$125/hr (Syracuse Metro).*
 
 ---
 
