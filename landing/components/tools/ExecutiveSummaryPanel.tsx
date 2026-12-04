@@ -12,6 +12,7 @@ export type SwitchableToolKey =
   | "domain"
   | "email"
   | "web"
+  | "marketing"
   | "phishing"
   | "passphrase"
   | "office";

@@ -39,7 +39,7 @@ Built with **Next.js 16.4.6** (App Router + Turbopack), **React 19**, and **Tail
   - **Free Business Security Tools** directory (`#tools`) linking directly to every web tool
   - **Three Core Pillars** (`proc0/sec`, `proc0/net`, `proc0/sys`) & Process-Tree SVG diagram
   - Trust Pledge, straight-answer FAQ, transparent flat-rate pricing, 10-point interactive readiness checklist, and Init Checkup contact form (`#contact`)
-- **`/tools`** ([landing/app/tools/page.tsx](landing/app/tools/page.tsx)) — **Free Business Security Tools Hub** (defaults to the **Executive Summary** tool, with deep links via `?tool=summary|domain|email|web|phishing|passphrase|office`)
+- **`/tools`** ([landing/app/tools/page.tsx](landing/app/tools/page.tsx)) — **Free Business Tools Hub** (defaults to the **Executive Summary** tool, with deep links via `?tool=summary|domain|email|web|marketing|phishing|passphrase|office`)
 - **`/checkup`** ([landing/app/checkup/page.tsx](landing/app/checkup/page.tsx)) — **Combined Readiness Checkup** (full domain/email/web report + JSON/Markdown/PDF export + `proc0_audit.py` download + 10-point internal scorecard)
 - **`/brokers`** ([landing/app/brokers/page.tsx](landing/app/brokers/page.tsx)) — Commercial insurance broker cyber-readiness partnership page
 
@@ -52,6 +52,7 @@ All server-side checks use Web-standard `fetch`, DNS-over-HTTPS (Cloudflare DoH 
 - `POST /api/tools/domain-verify` — Live RDAP registry lookup (registrar, expiration date, transfer lock, DNSSEC) + `NS`, `CAA`, and passive remote-access subdomain exposure
 - `POST /api/tools/email-check` — Live `MX`, `SPF` (with 10-lookup RFC counter), `DMARC`, standard + custom `DKIM` selector lookup, `MTA-STS`, and `BIMI`
 - `POST /api/tools/web-check` — Live `HTTPS` verification, `http://` → `https://` redirect check, and `A`–`F` browser security header grading
+- `POST /api/tools/marketing-audit` — On-page SEO snapshot, visible homepage terms, up to eight sampled internal links, and a public nginx/Apache/PHP version lifecycle check; backlink counts require external search-index data
 - `POST /api/contact` — Validates contact/Init Checkup inquiries (with honeypot spam check) and forwards via Resend (`RESEND_API_KEY`) and/or `CONTACT_WEBHOOK_URL`
 
 ---
@@ -70,11 +71,15 @@ Business owners can run these tools for free without creating an account:
    - Includes a **100% client-side SPF & DMARC DNS Record Builder** supporting Microsoft 365, Google Workspace, Zoho, Mailchimp, Constant Contact, QuickBooks/Intuit, and HubSpot.
 3. **Website SSL & Security Headers Grader (`/tools?tool=web`)**
    - Verifies HTTPS trust, HTTP-to-HTTPS redirects, `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Powered-By` leaks, `robots.txt`, and `security.txt`.
-4. **Suspicious Link & Email Header Reader (`/tools?tool=phishing`)** *(100% browser-local)*
+4. **Website Growth Audit (`/tools?tool=marketing`)**
+   - Reviews homepage title and description, H1 structure, mobile viewport, image alt attributes, visible word counts, and common on-page terms; checks up to eight same-host internal links for HTTP errors.
+   - If the site exposes an nginx, Apache HTTP Server, or PHP version, compares it with public release-lifecycle data and suggests updating unsupported or outdated versions. It does not test for vulnerabilities or retrieve exploit information.
+   - Does not claim keyword rankings, search volume, traffic, or backlink counts; those require search-console or third-party index data.
+5. **Suspicious Link & Email Header Reader (`/tools?tool=phishing`)** *(100% browser-local)*
    - Inspects pasted links without clicking (flags Punycode `xn--`, raw IP URLs, `@` credential tricks, URL shorteners, and deep subdomain spoofing) and reads pasted email headers (`Authentication-Results`, `From` vs `Reply-To` domain mismatches).
-5. **Passphrase & Wi-Fi Key Generator (`/tools?tool=passphrase`)** *(100% browser-local)*
+6. **Passphrase & Wi-Fi Key Generator (`/tools?tool=passphrase`)** *(100% browser-local)*
    - Uses `crypto.getRandomValues()` in the browser to generate 4–6 word admin passphrases and 20-character WPA2/WPA3 Wi-Fi keys.
-6. **10-Point Office & Cyber Insurance Scorecard (`/tools?tool=office` or `/#process`)**
+7. **10-Point Office & Cyber Insurance Scorecard (`/tools?tool=office` or `/#process`)**
    - Interactive internal self-check covering MFA, former-staff offboarding, managed EDR/MDR, tested M365 backups, patching, segmented Wi-Fi, and domain ownership.
 
 ### 2. Local Office Network & PC Audit Script (`tools/proc0_audit.py`)

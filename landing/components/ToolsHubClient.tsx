@@ -10,6 +10,7 @@ import {
   ExecutiveSummaryPanel,
   type SwitchableToolKey,
 } from "@/components/tools/ExecutiveSummaryPanel";
+import { MarketingAuditPanel } from "@/components/tools/MarketingAuditPanel";
 import { PassphraseToolPanel } from "@/components/tools/PassphraseToolPanel";
 import { PhishingHeaderPanel } from "@/components/tools/PhishingHeaderPanel";
 import { WebSecurityPanel } from "@/components/tools/WebSecurityPanel";
@@ -41,20 +42,26 @@ const SPECIFIC_TABS: {
     tagline: "HTTPS trust, redirect & A–F header grade",
   },
   {
+    id: "marketing",
+    code: "04 // WEBSITE GROWTH",
+    title: "SEO & Website Growth Audit",
+    tagline: "On-page SEO, common terms & broken-link sample",
+  },
+  {
     id: "phishing",
-    code: "04 // PHISHING",
+    code: "05 // PHISHING",
     title: "Link & Header Inspector",
     tagline: "Offline suspicious link & email header reader",
   },
   {
     id: "passphrase",
-    code: "05 // PASSWORDS",
+    code: "06 // PASSWORDS",
     title: "Passphrase & Wi-Fi Key Gen",
     tagline: "Offline browser crypto passphrase generator",
   },
   {
     id: "office",
-    code: "06 // OFFICE LAN",
+    code: "07 // OFFICE LAN",
     title: "Office Checklist & LAN CLI",
     tagline: "10-point internal scorecard + local audit tool",
   },
@@ -66,6 +73,7 @@ function isToolKey(val: string | null): val is ToolKey {
     val === "domain" ||
     val === "email" ||
     val === "web" ||
+    val === "marketing" ||
     val === "phishing" ||
     val === "passphrase" ||
     val === "office"
@@ -88,7 +96,7 @@ export function ToolsHubClient() {
 
   return (
     <div className="space-y-8">
-      {/* Tool Navigation: Default Executive Summary + 6 Deep Tools */}
+      {/* Tool Navigation: Default Executive Summary + 7 Deep Tools */}
       <div className="space-y-2 border border-hair bg-surface p-2">
         <button
           type="button"
@@ -157,6 +165,7 @@ export function ToolsHubClient() {
         {active === "domain" && <DomainVerifyPanel />}
         {active === "email" && <EmailSecurityPanel />}
         {active === "web" && <WebSecurityPanel />}
+        {active === "marketing" && <MarketingAuditPanel />}
         {active === "phishing" && <PhishingHeaderPanel />}
         {active === "passphrase" && <PassphraseToolPanel />}
         {active === "office" && (

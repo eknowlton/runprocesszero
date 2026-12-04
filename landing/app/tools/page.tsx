@@ -8,7 +8,7 @@ import { ToolsHubClient } from "@/components/ToolsHubClient";
 export const metadata: Metadata = {
   title: "Free Business Security Tools — Process Zero (proc0)",
   description:
-    "Free web tools for small business owners: domain ownership & transfer lock check, email spoofing & SPF/DMARC builder, SSL & security headers grader, phishing link reader, and passphrase generator.",
+    "Free business tools: domain and email security checks, SSL grading, website SEO and broken-link audit, phishing inspection, and passphrase generation.",
 };
 
 export default function ToolsPage() {
@@ -25,12 +25,12 @@ export default function ToolsPage() {
                   Process Zero // Free Business Security Utilities
                 </p>
                 <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Free domain, email &amp; security tools—no login required.
+                  Free domain, email, security &amp; website growth tools—no login required.
                 </h1>
                 <p className="mt-3 text-base leading-relaxed text-ink-secondary">
                   Built for business owners along the I-81 corridor who want
-                  straight answers about their domain registrar, email spoofing
-                  protection, SSL headers, suspicious links, and office readiness.
+                  straight answers about domain ownership, email security, website
+                  SEO basics, suspicious links, and office readiness.
                 </p>
               </div>
 
@@ -57,7 +57,7 @@ export default function ToolsPage() {
             <Suspense
               fallback={
                 <div className="border border-hair bg-surface p-8 font-mono text-xs text-mute">
-                  Loading security tools...
+                  Loading tools...
                 </div>
               }
             >

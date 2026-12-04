@@ -138,21 +138,28 @@ const FREE_TOOLS = [
     href: "/tools?tool=web",
   },
   {
-    code: "04 // PHISHING",
+    code: "04 // WEBSITE GROWTH",
+    title: "SEO & Website Growth Audit",
+    summary:
+      "Review search-result basics, homepage terms, broken-link samples, and exposed server software update status.",
+    href: "/tools?tool=marketing",
+  },
+  {
+    code: "05 // PHISHING",
     title: "Suspicious Link & Header Reader",
     summary:
       "Inspect questionable links and raw email headers locally in your browser without clicking.",
     href: "/tools?tool=phishing",
   },
   {
-    code: "05 // PASSWORDS",
+    code: "06 // PASSWORDS",
     title: "Passphrase & Wi-Fi Key Generator",
     summary:
       "Generate strong admin passphrases and 20-character WPA2/WPA3 Wi-Fi keys 100% offline.",
     href: "/tools?tool=passphrase",
   },
   {
-    code: "06 // ALL-IN-ONE",
+    code: "07 // ALL-IN-ONE",
     title: "Full Checkup & Office LAN Script",
     summary:
       "Run a combined domain/email/web report or download proc0_audit.py to check your local office LAN.",
