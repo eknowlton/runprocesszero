@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { CheckItem, CheckPillar, CheckStatus, CheckupReport } from "@/lib/checkup";
 import { CheckupProvider } from "@/components/CheckupContext";
 import { ReadinessChecklist } from "@/components/ReadinessChecklist";
+import { CONTACT_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 
 type ActiveTab = "web" | "lan-cli" | "internal";
 
@@ -206,13 +207,13 @@ export function CheckupToolkit() {
               <button
                 type="button"
                 onClick={() => {
-                  setDomain("runprocesszero.com");
-                  void runDeepCheck("runprocesszero.com");
+                  setDomain(SITE_DOMAIN);
+                  void runDeepCheck(SITE_DOMAIN);
                 }}
                 disabled={loading}
                 className="self-start border border-hair bg-paper px-3.5 py-2 font-mono text-xs text-accent-text hover:border-accent disabled:opacity-50 cursor-pointer shrink-0"
               >
-                Sample: runprocesszero.com →
+                Sample: {SITE_DOMAIN} →
               </button>
             </div>
 
@@ -391,7 +392,7 @@ export function CheckupToolkit() {
                 </div>
 
                 <a
-                  href={`mailto:hello@runprocesszero.com?subject=${encodeURIComponent(
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                     `[proc0 Checkup] ${report.domain} (Score: ${report.score}/100)`
                   )}&body=${encodeURIComponent(buildPlainSummary(report))}`}
                   className="inline-flex items-center justify-center bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text"

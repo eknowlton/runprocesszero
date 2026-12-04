@@ -101,6 +101,9 @@ python3 tools/proc0_audit.py --domain yourcompany.com --lan --markdown office-re
 - **Node.js 22+** (tested locally with Node 24) and `npm`
 - **Python 3.9+** (optional, for running `tools/proc0_audit.py`)
 
+### Domain Configuration
+The active domain is centralized in [landing/lib/site-config.ts](landing/lib/site-config.ts) (currently set to **`runprocesszero.01a.in`**, with `NEXT_PUBLIC_SITE_DOMAIN` also set in [landing/wrangler.jsonc](landing/wrangler.jsonc)). When migrating to `runprocesszero.com` in the future, update `DEFAULT_SITE_DOMAIN` in `landing/lib/site-config.ts` (and `wrangler.jsonc`).
+
 ### Commands (run inside `landing/` or with `--prefix landing`)
 
 ```bash

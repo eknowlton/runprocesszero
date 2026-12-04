@@ -7,7 +7,7 @@
 ## 1. Name, Story & Domain
 - **Full Name:** Process Zero
 - **Short Mark / Handle:** `proc0`
-- **Primary Domain:** `runprocesszero.com` *(phone-friendly, zero spelling traps)*; short alias / workspace: `proc0.dev` / `service.01a.in`
+- **Active Domain:** `runprocesszero.01a.in` *(configured centrally in `landing/lib/site-config.ts`; planned future primary domain: `runprocesszero.com`)*; short alias / workspace: `proc0.dev` / `service.01a.in`
 - **The Root Process Metaphor:** In Linux, the kernel kicks off a single root process (`init`, PID 1 right after kernel PID 0), and every service, daemon, and socket spawns from it as a child process. If that first process is messy, everything downstream inherits the headache. **Process Zero** sets up your security, networking, and software/web foundations cleanly from day one.
 - **Mission Statement:**
   > "We build the root layer—friendly, rock-solid networks, zero-trust security, and dependable software—so every system you spin up starts clean and stays out of your way."

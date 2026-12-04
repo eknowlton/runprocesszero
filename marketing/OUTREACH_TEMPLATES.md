@@ -10,7 +10,7 @@ Keep outreach human, plainspoken, and grounded in Central/Northern NY—never ro
 
 Hey `[Name]`,
 
-Wanted to share a quick update—I recently launched **Process Zero** (`runprocesszero.com`), a solo-operated IT, cybersecurity, and web support firm serving small and mid-sized businesses along the I-81 corridor (Syracuse up through Watertown and Fort Drum).
+Wanted to share a quick update—I recently launched **Process Zero** (`runprocesszero.01a.in`), a solo-operated IT, cybersecurity, and web support firm serving small and mid-sized businesses along the I-81 corridor (Syracuse up through Watertown and Fort Drum).
 
 I'm keeping it intentionally small and hands-on: working directly with owners of 5–40 person companies who want boringly reliable tech without enterprise overhead. I handle three things under one roof—**security (`proc0/sec`)**, **office networking & hardware (`proc0/net`)**, and **websites/cloud (`proc0/sys`)**—so there are no orphaned servers and no zombie tickets.
 
@@ -19,7 +19,7 @@ If you hear of any local offices, clinics, law/accounting firms, or tradespeople
 Hope things are going well on your end!
 
 `[Your Name]`  
-`[Phone]` | `runprocesszero.com`
+`[Phone]` | `runprocesszero.01a.in`
 
 ---
 
@@ -41,7 +41,7 @@ Worth a quick 15-minute chat next week?
 
 Best,  
 `[Your Name]`  
-Process Zero (`proc0`) | `[Phone]` | `runprocesszero.com`
+Process Zero (`proc0`) | `[Phone]` | `runprocesszero.01a.in`
 
 ---
 
@@ -65,4 +65,4 @@ I attached a simple one-page quote showing both the **Essentials** option (every
 
 Best,  
 `[Your Name]`  
-Process Zero (`proc0`) | `runprocesszero.com`
+Process Zero (`proc0`) | `runprocesszero.01a.in`

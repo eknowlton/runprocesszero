@@ -1,4 +1,5 @@
 import type { ExecutiveSummaryReport } from "@/lib/security-tools";
+import { CONTACT_EMAIL, SITE_DOMAIN, SITE_URL } from "@/lib/site-config";
 
 function escapeHtml(value: string): string {
   return value
@@ -52,7 +53,7 @@ export function buildExecutiveEmailContent(
       : []),
     "",
     "=== ABOUT PROCESS ZERO (proc0) ===",
-    "Process Zero (runprocesszero.com) is a solo-operated Managed IT, cybersecurity readiness, and web operations partner serving small and mid-sized businesses (5-50 seats) along the I-81 corridor in Central & Northern New York (Syracuse, Oswego, Pulaski, Watertown, and Fort Drum).",
+    `Process Zero (${SITE_DOMAIN}) is a solo-operated Managed IT, cybersecurity readiness, and web operations partner serving small and mid-sized businesses (5-50 seats) along the I-81 corridor in Central & Northern New York (Syracuse, Oswego, Pulaski, Watertown, and Fort Drum).`,
     "",
     "We handle three core layers under one roof so small businesses don't get stuck between slow break-fix shops, 1-800 ticket queues, and vanished web freelancers:",
     "- proc0/sec: Email anti-spoofing (SPF/DKIM/DMARC), MFA, EDR/MDR, immutable backups & cyber insurance readiness",
@@ -63,11 +64,11 @@ export function buildExecutiveEmailContent(
     "",
     "=== CONTACT DETAILS ===",
     "Ethan Knowlton — Principal Engineer, Process Zero (proc0)",
-    "Website: https://runprocesszero.com",
-    "Free Tools: https://runprocesszero.com/tools",
-    "Email: hello@runprocesszero.com",
+    `Website: ${SITE_URL}`,
+    `Free Tools: ${SITE_URL}/tools`,
+    `Email: ${CONTACT_EMAIL}`,
     "Service Area: I-81 Corridor (Syracuse, Watertown, Fort Drum & North Country)",
-    "Start with a 30-minute Init Checkup: https://runprocesszero.com/#contact",
+    `Start with a 30-minute Init Checkup: ${SITE_URL}/#contact`,
   ];
 
   const prioritiesHtml =
@@ -159,17 +160,17 @@ export function buildExecutiveEmailContent(
     <tr>
       <td style="padding:20px 24px;background:#0b0f17;">
         <div style="font-family:monospace;font-size:11px;color:#00e5ff;text-transform:uppercase;letter-spacing:0.08em;">
-          About Process Zero (runprocesszero.com)
+          About Process Zero (${escapeHtml(SITE_DOMAIN)})
         </div>
         <p style="margin:8px 0 12px;font-size:13px;line-height:1.55;color:#cbd5e1;">
           Process Zero (<strong>proc0</strong>) is a solo-operated Managed IT, cybersecurity readiness, and web operations partner serving 5–50 person businesses along the I-81 corridor (Syracuse, Oswego, Watertown, and Fort Drum). We manage email security, office networks, hardware, and company websites under one roof—month-to-month, with transparent pricing starting at $95/user/mo ($350/mo floor).
         </p>
         <div style="font-size:13px;line-height:1.6;color:#f8fafc;border-top:1px solid #1e293b;padding-top:12px;">
           <strong>Ethan Knowlton</strong> · Principal Engineer, Process Zero<br/>
-          Web: <a href="https://runprocesszero.com" style="color:#7df9ff;">https://runprocesszero.com</a> ·
-          Tools: <a href="https://runprocesszero.com/tools" style="color:#7df9ff;">runprocesszero.com/tools</a><br/>
-          Email: <a href="mailto:hello@runprocesszero.com" style="color:#7df9ff;">hello@runprocesszero.com</a> ·
-          <a href="https://runprocesszero.com/#contact" style="color:#7df9ff;">Book a 30-Min Init Checkup</a>
+          Web: <a href="${escapeHtml(SITE_URL)}" style="color:#7df9ff;">${escapeHtml(SITE_URL)}</a> ·
+          Tools: <a href="${escapeHtml(SITE_URL)}/tools" style="color:#7df9ff;">${escapeHtml(SITE_DOMAIN)}/tools</a><br/>
+          Email: <a href="mailto:${escapeHtml(CONTACT_EMAIL)}" style="color:#7df9ff;">${escapeHtml(CONTACT_EMAIL)}</a> ·
+          <a href="${escapeHtml(SITE_URL)}/#contact" style="color:#7df9ff;">Book a 30-Min Init Checkup</a>
         </div>
       </td>
     </tr>

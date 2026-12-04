@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { EmailVerifyReport } from "@/lib/security-tools";
 import { CopyTextButton, FindingList } from "@/components/tools/ToolUiPrimitives";
+import { SITE_DOMAIN } from "@/lib/site-config";
 
 const EXTRA_SENDERS = [
   { id: "mailchimp", label: "Mailchimp", spf: "include:servers.mcsv.net" },
@@ -108,13 +109,13 @@ export function EmailSecurityPanel() {
             <button
               type="button"
               onClick={() => {
-                setDomain("runprocesszero.com");
-                void runEmailCheck("runprocesszero.com");
+                setDomain(SITE_DOMAIN);
+                void runEmailCheck(SITE_DOMAIN);
               }}
               disabled={loading}
               className="self-start border border-hair bg-paper px-3.5 py-2 font-mono text-xs text-accent-text hover:border-accent disabled:opacity-50 cursor-pointer shrink-0"
             >
-              Sample: runprocesszero.com →
+              Sample: {SITE_DOMAIN} →
             </button>
           </div>
 

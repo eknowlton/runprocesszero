@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_DOMAIN } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
@@ -9,7 +10,7 @@ export function SiteFooter() {
             proc<span className="text-accent">0</span>
           </span>
           <span className="font-mono text-xs text-mute">
-            Process Zero · Ethan Knowlton · runprocesszero.com
+            Process Zero · Ethan Knowlton · {SITE_DOMAIN}
           </span>
           <Link
             href="/tools"

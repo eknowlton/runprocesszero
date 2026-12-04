@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { NOREPLY_FROM_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 
 interface ContactPayload {
   name?: unknown;
@@ -75,9 +76,7 @@ export async function POST(request: NextRequest) {
   const resendApiKey = process.env.RESEND_API_KEY;
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
   const toEmail = process.env.CONTACT_TO_EMAIL || "eknowlton@gmail.com";
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ||
-    "Process Zero <noreply@runprocesszero.01a.in>";
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || NOREPLY_FROM_EMAIL;
 
   let delivered = false;
   const errors: string[] = [];
@@ -119,7 +118,7 @@ export async function POST(request: NextRequest) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          source: "runprocesszero.com",
+          source: SITE_DOMAIN,
           receivedAt: new Date().toISOString(),
           name,
           company,

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ExecutiveSummaryReport } from "@/lib/security-tools";
 import { CopyTextButton } from "@/components/tools/ToolUiPrimitives";
+import { CONTACT_EMAIL, SITE_DOMAIN, SITE_URL } from "@/lib/site-config";
 
 export type SwitchableToolKey =
   | "domain"
@@ -102,9 +103,9 @@ export function ExecutiveSummaryPanel({
           ]
         : [`No urgent public issues found.`]),
       ``,
-      `--- About Process Zero (runprocesszero.com) ---`,
+      `--- About Process Zero (${SITE_DOMAIN}) ---`,
       `Solo-operated Managed IT, cybersecurity readiness & web support for 5–50 seat SMBs along the I-81 corridor (Syracuse, Watertown & Fort Drum). Month-to-month terms starting at $95/user/mo ($350/mo floor).`,
-      `Contact: Ethan Knowlton | hello@runprocesszero.com | https://runprocesszero.com | https://runprocesszero.com/tools`,
+      `Contact: Ethan Knowlton | ${CONTACT_EMAIL} | ${SITE_URL} | ${SITE_URL}/tools`,
     ];
     return lines.join("\n");
   }
@@ -191,13 +192,13 @@ export function ExecutiveSummaryPanel({
           <button
             type="button"
             onClick={() => {
-              setDomain("runprocesszero.com");
-              void runSummary("runprocesszero.com");
+              setDomain(SITE_DOMAIN);
+              void runSummary(SITE_DOMAIN);
             }}
             disabled={loading}
             className="self-start border border-hair bg-paper px-3.5 py-2 font-mono text-xs text-accent-text hover:border-accent disabled:opacity-50 cursor-pointer shrink-0"
           >
-            Sample: runprocesszero.com →
+            Sample: {SITE_DOMAIN} →
           </button>
         </div>
 
@@ -406,7 +407,7 @@ export function ExecutiveSummaryPanel({
                 </button>
               </div>
               <a
-                href={`mailto:hello@runprocesszero.com?subject=${encodeURIComponent(
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                   `[proc0 Summary] ${report.domain} (${report.overallScore}/100)`
                 )}&body=${encodeURIComponent(buildCopyText(report))}`}
                 className="inline-flex items-center justify-center border border-hair bg-paper px-4 py-2 text-xs font-semibold text-accent-text transition-colors hover:border-accent"
@@ -428,7 +429,7 @@ export function ExecutiveSummaryPanel({
               Send a clean copy to yourself, your office manager, or your
               insurance agent. The email includes the full plain-English summary
               plus an overview of Process Zero (
-              <code className="font-mono text-accent-text">runprocesszero.com</code>
+              <code className="font-mono text-accent-text">{SITE_DOMAIN}</code>
               ) and direct contact details.
             </p>
 

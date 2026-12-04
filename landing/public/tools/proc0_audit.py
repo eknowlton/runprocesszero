@@ -35,7 +35,8 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 
-USER_AGENT = "proc0-audit-cli/1.0 (+https://runprocesszero.com)"
+SITE_DOMAIN = os.environ.get("PROC0_DOMAIN", "runprocesszero.01a.in").strip() or "runprocesszero.01a.in"
+USER_AGENT = f"proc0-audit-cli/1.0 (+https://{SITE_DOMAIN})"
 COMMON_DKIM_SELECTORS = ["selector1", "selector2", "google", "default", "k1", "s1", "dkim"]
 REMOTE_ACCESS_SUBS = ["vpn", "remote", "rdp", "citrix", "ftp"]
 
@@ -770,7 +771,7 @@ def audit_local_lan() -> tuple[list[CheckResult], dict[str, Any]]:
     # DNS latency check
     t0 = time.perf_counter()
     try:
-        socket.getaddrinfo("runprocesszero.com", 443)
+        socket.getaddrinfo(SITE_DOMAIN, 443)
         ms = round((time.perf_counter() - t0) * 1000, 1)
         checks.append(
             CheckResult(
@@ -857,7 +858,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             lines.append(f"  - *Fix:* {c['recommendation']}")
         if c.get("detail"):
             lines.append(f"  - *Detail:* `{c['detail']}`")
-    lines.extend(["", "---", "*Generated locally with `proc0_audit.py` — runprocesszero.com*"])
+    lines.extend(["", "---", f"*Generated locally with `proc0_audit.py` — {SITE_DOMAIN}*"])
     return "\n".join(lines) + "\n"
 
 

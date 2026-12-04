@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site-config";
+
 export type CheckPillar = "sec" | "net" | "sys";
 export type CheckStatus = "pass" | "warn" | "fail" | "info";
 
@@ -252,7 +254,7 @@ export async function safeFetchHeadOrGet(
       redirect: "manual",
       signal: AbortSignal.timeout(4500),
       headers: {
-        "User-Agent": "proc0-init-checkup/1.0 (+https://runprocesszero.com)",
+        "User-Agent": `proc0-init-checkup/1.0 (+${SITE_URL})`,
       },
     });
     return { response };

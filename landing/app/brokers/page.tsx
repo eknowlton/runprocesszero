@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { DomainTrustChecker } from "@/components/DomainTrustChecker";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Commercial Insurance Broker Readiness | Process Zero (proc0)",
@@ -232,10 +233,10 @@ export default function BrokersPage() {
                       Direct Email
                     </span>
                     <a
-                      href="mailto:hello@runprocesszero.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
                     >
-                      hello@runprocesszero.com
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>

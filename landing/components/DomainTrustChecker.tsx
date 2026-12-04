@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CheckStatus, DomainTrustReport } from "@/lib/domain-check";
 import { useCheckupContext } from "@/components/CheckupContext";
+import { SITE_DOMAIN } from "@/lib/site-config";
 
 const STATUS_BADGE: Record<
   CheckStatus,
@@ -29,7 +30,7 @@ const STATUS_BADGE: Record<
 export function DomainTrustChecker({
   eyebrow = "Live Pre-Checkup // Zero Sales Call Required",
   heading = "Test your business domain in 5 seconds.",
-  subheading = "Before you trust an IT firm with your office, run a real public DNS and HTTPS check on your own domain—or test runprocesszero.com first to verify we practice what we preach.",
+  subheading = `Before you trust an IT firm with your office, run a real public DNS and HTTPS check on your own domain—or test ${SITE_DOMAIN} first to verify we practice what we preach.`,
 }: {
   eyebrow?: string;
   heading?: string;
@@ -94,13 +95,13 @@ export function DomainTrustChecker({
         <button
           type="button"
           onClick={() => {
-            setDomainInput("runprocesszero.com");
-            void runCheck("runprocesszero.com");
+            setDomainInput(SITE_DOMAIN);
+            void runCheck(SITE_DOMAIN);
           }}
           disabled={loading}
           className="self-start border border-hair bg-paper px-3.5 py-2 font-mono text-xs text-accent-text transition-colors hover:border-accent disabled:opacity-50 cursor-pointer shrink-0"
         >
-          Test runprocesszero.com first →
+          Test {SITE_DOMAIN} first →
         </button>
       </div>
 

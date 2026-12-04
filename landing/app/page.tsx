@@ -7,6 +7,7 @@ import { ReadinessChecklist } from "@/components/ReadinessChecklist";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TrustPledgeSection } from "@/components/TrustPledgeSection";
+import { CONTACT_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 
 const PILLARS = [
   {
@@ -171,7 +172,7 @@ export default function Home() {
             <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
-                  Process Zero // runprocesszero.com
+                  Process Zero // {SITE_DOMAIN}
                 </p>
                 <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.08]">
                   Good tech starts from the ground up. Great tech starts at zero.
@@ -661,10 +662,10 @@ export default function Home() {
                       Direct Email
                     </span>
                     <a
-                      href="mailto:hello@runprocesszero.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
                     >
-                      hello@runprocesszero.com
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                   <div>

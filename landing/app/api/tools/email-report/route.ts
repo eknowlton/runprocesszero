@@ -3,6 +3,7 @@ import { normalizeDomain } from "@/lib/checkup";
 import { sendViaResend } from "@/lib/mailer";
 import { buildExecutiveEmailContent } from "@/lib/report-email";
 import { runExecutiveSummary } from "@/lib/security-tools";
+import { CONTACT_EMAIL, NOREPLY_FROM_EMAIL } from "@/lib/site-config";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -68,13 +69,11 @@ export async function POST(request: NextRequest) {
 
   const emailContent = buildExecutiveEmailContent(report, recipientName);
   const resendApiKey = process.env.RESEND_API_KEY;
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ||
-    "Process Zero <noreply@runprocesszero.01a.in>";
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || NOREPLY_FROM_EMAIL;
   const replyTo =
     process.env.CONTACT_REPLY_TO ||
     process.env.CONTACT_TO_EMAIL ||
-    "hello@runprocesszero.com";
+    CONTACT_EMAIL;
 
   if (!resendApiKey) {
     return NextResponse.json(
