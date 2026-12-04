@@ -95,7 +95,7 @@ export function ContactForm({
         error?: string;
       };
       if (!data.requestValid) {
-        setError(data.error || "Unable to prepare your request. Please email hello@runprocesszero.com directly.");
+        setError(data.error || "Unable to prepare your request. Please email eknowlton@gmail.com directly.");
         return;
       }
       setResult({
@@ -146,7 +146,7 @@ export function ContactForm({
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
           {result.delivered
             ? "Expect a direct, plain-English reply from Ethan Knowlton within one business day—no call centers or sales scripts."
-            : "Automated delivery was not confirmed. Use the email-app button below to send this pre-filled summary to hello@runprocesszero.com, or copy it into any message."}
+            : "Automated delivery was not confirmed. Use the email-app button below to send this pre-filled summary to eknowlton@gmail.com, or copy it into any message."}
         </p>
         {!result.delivered && result.deliveryError && (
           <p role="status" className="mt-3 text-sm text-rose-300">
@@ -156,7 +156,7 @@ export function ContactForm({
 
         <div className="mt-5 flex flex-wrap gap-3">
           <a
-            href={`mailto:hello@runprocesszero.com?subject=${mailtoSubject}&body=${mailtoBody}`}
+            href={`mailto:eknowlton@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`}
             className="inline-flex items-center justify-center bg-accent px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text"
           >
             {result.delivered ? "Send Additional Note via Email" : "Open in Email App"}

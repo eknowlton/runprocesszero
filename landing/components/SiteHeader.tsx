@@ -34,8 +34,8 @@ export function SiteHeader({
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-ink-secondary md:flex">
-            <Link href="/#check" className="hover:text-accent-text transition-colors">
-              Domain Check
+            <Link href="/checkup" className="hover:text-accent-text transition-colors">
+              Checkup Tools
             </Link>
             <Link href="/#pillars" className="hover:text-accent-text transition-colors">
               Pillars

@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
 
   const resendApiKey = process.env.RESEND_API_KEY;
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "hello@runprocesszero.com";
+  const toEmail = process.env.CONTACT_TO_EMAIL || "eknowlton@gmail.com";
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL ||
     "Process Zero <noreply@runprocesszero.01a.in>";

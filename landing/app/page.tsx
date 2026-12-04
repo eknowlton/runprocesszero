@@ -265,16 +265,22 @@ export default function Home() {
           <section id="check" className="border-b border-hair">
             <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
               <DomainTrustChecker />
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-mute">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-mute">
                 <span>
-                  Commercial insurance agent helping a client with cyber
-                  underwriting?
+                  Want DKIM, SSL expiry, security headers &amp; a local office LAN
+                  script?{" "}
+                  <Link
+                    href="/checkup"
+                    className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
+                  >
+                    Open Full Checkup Toolkit →
+                  </Link>
                 </span>
                 <Link
                   href="/brokers"
                   className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
                 >
-                  Open the Broker Readiness Kit →
+                  Insurance Broker Readiness Kit →
                 </Link>
               </div>
             </div>
