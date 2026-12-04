@@ -114,6 +114,51 @@ const STEPS = [
   },
 ];
 
+const FREE_TOOLS = [
+  {
+    code: "01 // DOMAIN",
+    title: "Domain Ownership & Lock Check",
+    summary:
+      "Verify registrar, expiration date, transfer lock status, DNSSEC, and CAA SSL locks via live RDAP.",
+    href: "/tools?tool=domain",
+  },
+  {
+    code: "02 // EMAIL",
+    title: "Email Security & SPF/DMARC Builder",
+    summary:
+      "Audit MX, SPF lookup count, DMARC, DKIM & MTA-STS—then generate copy-paste DNS records.",
+    href: "/tools?tool=email",
+  },
+  {
+    code: "03 // WEBSITE",
+    title: "Website SSL & Security Headers",
+    summary:
+      "Check TLS certificate expiration, HTTP→HTTPS redirects, and get an A–F browser header grade.",
+    href: "/tools?tool=web",
+  },
+  {
+    code: "04 // PHISHING",
+    title: "Suspicious Link & Header Reader",
+    summary:
+      "Inspect questionable links and raw email headers locally in your browser without clicking.",
+    href: "/tools?tool=phishing",
+  },
+  {
+    code: "05 // PASSWORDS",
+    title: "Passphrase & Wi-Fi Key Generator",
+    summary:
+      "Generate strong admin passphrases and 20-character WPA2/WPA3 Wi-Fi keys 100% offline.",
+    href: "/tools?tool=passphrase",
+  },
+  {
+    code: "06 // ALL-IN-ONE",
+    title: "Full Checkup & Office LAN Script",
+    summary:
+      "Run a combined domain/email/web report or download proc0_audit.py to check your local office LAN.",
+    href: "/checkup",
+  },
+];
+
 export default function Home() {
   return (
     <CheckupProvider>
@@ -266,22 +311,78 @@ export default function Home() {
             <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
               <DomainTrustChecker />
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-mute">
-                <span>
-                  Want DKIM, SSL expiry, security headers &amp; a local office LAN
-                  script?{" "}
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/tools"
+                    className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
+                  >
+                    Open All 6 Free Security Tools →
+                  </Link>
                   <Link
                     href="/checkup"
                     className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
                   >
-                    Open Full Checkup Toolkit →
+                    Full Combined Checkup &amp; LAN CLI →
                   </Link>
-                </span>
+                </div>
                 <Link
                   href="/brokers"
                   className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
                 >
                   Insurance Broker Readiness Kit →
                 </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* Free Web UI Tools Directory */}
+          <section id="tools" className="border-b border-hair bg-surface/40">
+            <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
+                    Free Tools // No Login Required
+                  </p>
+                  <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                    Free domain, email &amp; security tools for business owners.
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    Verify your own setup before calling anyone—check domain locks,
+                    build SPF/DMARC records, grade SSL headers, or inspect a
+                    suspicious email link safely in your browser.
+                  </p>
+                </div>
+                <Link
+                  href="/tools"
+                  className="inline-flex items-center justify-center bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text shrink-0 self-start"
+                >
+                  Launch Tools Suite →
+                </Link>
+              </div>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {FREE_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.code}
+                    href={tool.href}
+                    className="group flex flex-col justify-between border border-hair bg-paper p-5 transition-colors hover:border-accent"
+                  >
+                    <div>
+                      <span className="font-mono text-[11px] font-semibold text-accent-text">
+                        {tool.code}
+                      </span>
+                      <h3 className="mt-2 font-display text-base font-bold text-ink group-hover:text-accent-text transition-colors">
+                        {tool.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                        {tool.summary}
+                      </p>
+                    </div>
+                    <span className="mt-4 font-mono text-xs text-mute group-hover:text-accent-text">
+                      Open tool →
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           </section>

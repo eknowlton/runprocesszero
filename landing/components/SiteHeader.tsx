@@ -34,14 +34,14 @@ export function SiteHeader({
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-ink-secondary md:flex">
+            <Link href="/tools" className="hover:text-accent-text transition-colors">
+              Free Tools
+            </Link>
             <Link href="/checkup" className="hover:text-accent-text transition-colors">
-              Checkup Tools
+              Checkup
             </Link>
             <Link href="/#pillars" className="hover:text-accent-text transition-colors">
               Pillars
-            </Link>
-            <Link href="/#trust" className="hover:text-accent-text transition-colors">
-              Trust &amp; Pledge
             </Link>
             <Link href="/#pricing" className="hover:text-accent-text transition-colors">
               Pricing

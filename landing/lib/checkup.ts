@@ -130,7 +130,7 @@ export function isPrivateOrReservedIp(ip: string): boolean {
   return true;
 }
 
-async function safeDns<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
+export async function safeDns<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
   try {
     return await Promise.race([
       fn(),
@@ -143,7 +143,7 @@ async function safeDns<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-function detectMailProvider(mxHosts: string[]): string {
+export function detectMailProvider(mxHosts: string[]): string {
   const joined = mxHosts.join(" ").toLowerCase();
   if (!joined) return "None detected";
   if (joined.includes("outlook.com") || joined.includes("protection.outlook")) {
@@ -161,7 +161,7 @@ function detectMailProvider(mxHosts: string[]): string {
   return mxHosts[0] ?? "Custom Mail Server";
 }
 
-async function inspectTls(
+export async function inspectTls(
   hostname: string
 ): Promise<{
   reachable: boolean;
@@ -255,7 +255,7 @@ async function inspectTls(
   });
 }
 
-async function safeFetchHeadOrGet(
+export async function safeFetchHeadOrGet(
   url: string,
   method: "HEAD" | "GET" = "GET"
 ): Promise<Response | null> {

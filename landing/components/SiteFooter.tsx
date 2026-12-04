@@ -12,6 +12,18 @@ export function SiteFooter() {
             Process Zero · Ethan Knowlton · runprocesszero.com
           </span>
           <Link
+            href="/tools"
+            className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
+          >
+            Free Security Tools
+          </Link>
+          <Link
+            href="/checkup"
+            className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
+          >
+            Full Checkup
+          </Link>
+          <Link
             href="/brokers"
             className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
           >
