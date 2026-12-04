@@ -1,8 +1,33 @@
 "use client";
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 import type { CheckStatus } from "@/lib/checkup";
 import type { ToolFinding } from "@/lib/security-tools";
+
+export function ToolkitSectionHeading({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="max-w-3xl">
+      <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
+        {eyebrow}
+      </p>
+      <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink">
+        {title}
+      </h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+        {children}
+      </p>
+    </div>
+  );
+}
 
 export const TOOL_STATUS_STYLES: Record<
   CheckStatus,

@@ -5,9 +5,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Self-Check Tools — Process Zero (proc0)",
+  title: "Executive Summary & Checkup — Process Zero (proc0)",
   description:
-    "Run live checks on your business email, website, DNS, and office network readiness—plus download our zero-dependency local office audit script.",
+    "Start with a plain-English Executive Summary, then run deeper checks on your business email, website, DNS, and office network readiness.",
 };
 
 export default function CheckupPage() {
@@ -24,13 +24,12 @@ export default function CheckupPage() {
                   Process Zero // Business Readiness Toolkit
                 </p>
                 <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Check your email, website, and office network yourself.
+                  Start with a plain-English security summary.
                 </h1>
                 <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-                  Run a real-time inspection on your business domain, grab our
-                  offline-safe office network audit script, or score your
-                  internal M365 and backup posture—no account or sales call
-                  required.
+                  Get the free Executive Summary first, then dig into deeper
+                  checks for your domain, email, website, and office network.
+                  No account or sales call required.
                 </p>
               </div>
 

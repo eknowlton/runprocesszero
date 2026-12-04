@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import type { ExecutiveSummaryReport } from "@/lib/security-tools";
-import { CopyTextButton } from "@/components/tools/ToolUiPrimitives";
+import {
+  CopyTextButton,
+  ToolkitSectionHeading,
+} from "@/components/tools/ToolUiPrimitives";
 import { CONTACT_EMAIL, SITE_DOMAIN, SITE_URL } from "@/lib/site-config";
 
 export type SwitchableToolKey =
@@ -33,8 +36,10 @@ const AREA_BADGE: Record<
 
 export function ExecutiveSummaryPanel({
   onSelectTool,
+  onDomainSubmit,
 }: {
   onSelectTool: (tool: SwitchableToolKey) => void;
+  onDomainSubmit?: (domain: string) => void;
 }) {
   const [domain, setDomain] = useState("");
   const [loading, setLoading] = useState(false);
@@ -60,6 +65,7 @@ export function ExecutiveSummaryPanel({
       return;
     }
 
+    onDomainSubmit?.(clean);
     setLoading(true);
     setError("");
     setEmailNotice(null);
@@ -177,17 +183,14 @@ export function ExecutiveSummaryPanel({
       <div className="border border-hair bg-surface p-6 sm:p-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
-              Executive Summary // All Public Checks in One View
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-              Get a plain-English security summary of your business.
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+            <ToolkitSectionHeading
+              eyebrow="Executive Summary // All Public Checks in One View"
+              title="Get a plain-English security summary of your business."
+            >
               Runs our Domain Ownership, Email Spoofing, and Website SSL/Header
               checks together—then explains what&apos;s working and what to fix
               first without technical jargon.
-            </p>
+            </ToolkitSectionHeading>
           </div>
           <button
             type="button"

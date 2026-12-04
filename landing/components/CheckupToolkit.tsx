@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { CheckItem, CheckPillar, CheckStatus, CheckupReport } from "@/lib/checkup";
 import { CheckupProvider } from "@/components/CheckupContext";
 import { ReadinessChecklist } from "@/components/ReadinessChecklist";
+import {
+  ExecutiveSummaryPanel,
+  type SwitchableToolKey,
+} from "@/components/tools/ExecutiveSummaryPanel";
+import { ToolkitSectionHeading } from "@/components/tools/ToolUiPrimitives";
 import { CONTACT_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 
 type ActiveTab = "web" | "lan-cli" | "internal";
@@ -37,6 +43,7 @@ const PILLAR_LABELS: Record<CheckPillar, { code: string; name: string }> = {
 };
 
 export function CheckupToolkit() {
+  const router = useRouter();
   const [tab, setTab] = useState<ActiveTab>("web");
   const [domain, setDomain] = useState("");
   const [loading, setLoading] = useState(false);
@@ -130,6 +137,29 @@ export function CheckupToolkit() {
 
   return (
     <div className="space-y-8">
+      <section className="border border-accent/40 bg-accent/5 p-3 sm:p-5">
+        <p className="mb-3 inline-flex border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-accent-text">
+          Step 01 // Start Here
+        </p>
+        <ExecutiveSummaryPanel
+          onSelectTool={(tool: SwitchableToolKey) =>
+            router.push(`/tools?tool=${tool}`)
+          }
+          onDomainSubmit={setDomain}
+        />
+      </section>
+
+      <section className="border-l-4 border-accent bg-surface px-5 py-5 sm:px-7">
+        <ToolkitSectionHeading
+          eyebrow="Step 02 // Deeper Checkup"
+          title="Dig deeper into public and office readiness."
+        >
+          Use the same domain for a more detailed DNS, email, website, and
+          perimeter inspection, or review internal M365, backup, and office
+          network readiness.
+        </ToolkitSectionHeading>
+      </section>
+
       {/* Mode selector */}
       <div className="grid gap-2 border border-hair bg-surface p-2 sm:grid-cols-3">
         <button
@@ -190,19 +220,16 @@ export function CheckupToolkit() {
           <div className="border border-hair bg-surface p-6 sm:p-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
-                  Deep Public Inspection // Email, TLS, Headers &amp; Perimeter
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-                  Check everything visible from the outside.
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                <ToolkitSectionHeading
+                  eyebrow="Deep Public Inspection // Email, TLS, Headers &amp; Perimeter"
+                  title="Check everything visible from the outside."
+                >
                   Tests MX, SPF, DMARC, common DKIM selectors, MTA-STS, DNS
                   nameserver redundancy, CAA locks, passive remote-access
                   hostnames (<code className="font-mono text-accent-text">vpn/rdp/ftp</code>),
                   SSL certificate expiration, HTTPS redirects, and browser
                   security headers.
-                </p>
+                </ToolkitSectionHeading>
               </div>
               <button
                 type="button"
@@ -411,20 +438,17 @@ export function CheckupToolkit() {
           <div className="border border-hair bg-surface p-6 sm:p-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
-                  Zero-Dependency Local Script // Windows, macOS &amp; Linux
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-                  Inspect your inside office network safely.
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                <ToolkitSectionHeading
+                  eyebrow="Zero-Dependency Local Script // Windows, macOS &amp; Linux"
+                  title="Inspect your inside office network safely."
+                >
                   A website on the internet cannot—and should not—see inside your
                   office Wi-Fi, router, or workstations. Download{" "}
                   <code className="font-mono text-accent-text">proc0_audit.py</code>{" "}
                   and run it directly from any computer connected to your office
                   network. It uses only standard Python 3 (no packages to install,
                   never changes settings, and sends zero data anywhere).
-                </p>
+                </ToolkitSectionHeading>
               </div>
 
               <a
@@ -492,18 +516,15 @@ python3 proc0_audit.py --lan`}
       {tab === "internal" && (
         <CheckupProvider>
           <div className="border border-hair bg-surface p-6 sm:p-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
-              Internal Office &amp; Cloud Readiness
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-              The 10 things automated scanners can&apos;t verify for you.
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
+            <ToolkitSectionHeading
+              eyebrow="Internal Office &amp; Cloud Readiness"
+              title="The 10 things automated scanners can&apos;t verify for you."
+            >
               Most breaches—and most failed cyber insurance applications—come
               down to internal habits: missing MFA, un-tested Microsoft 365
               backups, former employees still having logins, or guest Wi-Fi
               sharing the same network as your billing PCs.
-            </p>
+            </ToolkitSectionHeading>
             <ReadinessChecklist />
           </div>
         </CheckupProvider>
