@@ -119,21 +119,23 @@ export function WebSecurityPanel() {
             </div>
             <div>
               <span className="font-mono text-[11px] uppercase text-mute block">
-                TLS / Expiry
+                HTTPS / TLS Trust
               </span>
-              <span className="mt-1 block font-mono text-sm text-ink">
-                {report.tlsProtocol ?? "n/a"} ·{" "}
-                {typeof report.certDaysRemaining === "number"
-                  ? `${report.certDaysRemaining}d left`
-                  : "n/a"}
+              <span
+                className={`mt-1 block font-mono text-sm font-semibold ${
+                  report.tlsProtocol ? "text-success-text" : "text-rose-300"
+                }`}
+              >
+                {report.tlsProtocol ?? "Untrusted / Unreachable"}
               </span>
             </div>
             <div>
               <span className="font-mono text-[11px] uppercase text-mute block">
-                SSL Issuer
+                Headers Active
               </span>
-              <span className="mt-1 block text-sm text-ink">
-                {report.certIssuer ?? "Unknown"}
+              <span className="mt-1 block font-mono text-sm text-ink">
+                {report.headers.filter((h) => h.present).length} /{" "}
+                {report.headers.length} hardened
               </span>
             </div>
             <div>

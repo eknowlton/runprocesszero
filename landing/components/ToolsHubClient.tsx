@@ -6,20 +6,18 @@ import { CheckupProvider } from "@/components/CheckupContext";
 import { ReadinessChecklist } from "@/components/ReadinessChecklist";
 import { DomainVerifyPanel } from "@/components/tools/DomainVerifyPanel";
 import { EmailSecurityPanel } from "@/components/tools/EmailSecurityPanel";
+import {
+  ExecutiveSummaryPanel,
+  type SwitchableToolKey,
+} from "@/components/tools/ExecutiveSummaryPanel";
 import { PassphraseToolPanel } from "@/components/tools/PassphraseToolPanel";
 import { PhishingHeaderPanel } from "@/components/tools/PhishingHeaderPanel";
 import { WebSecurityPanel } from "@/components/tools/WebSecurityPanel";
 
-export type ToolKey =
-  | "domain"
-  | "email"
-  | "web"
-  | "phishing"
-  | "passphrase"
-  | "office";
+export type ToolKey = "summary" | SwitchableToolKey;
 
-const TOOL_TABS: {
-  id: ToolKey;
+const SPECIFIC_TABS: {
+  id: SwitchableToolKey;
   code: string;
   title: string;
   tagline: string;
@@ -40,7 +38,7 @@ const TOOL_TABS: {
     id: "web",
     code: "03 // WEBSITE",
     title: "SSL & Security Headers",
-    tagline: "TLS expiry, HTTPS redirect & A–F header grade",
+    tagline: "HTTPS trust, redirect & A–F header grade",
   },
   {
     id: "phishing",
@@ -64,6 +62,7 @@ const TOOL_TABS: {
 
 function isToolKey(val: string | null): val is ToolKey {
   return (
+    val === "summary" ||
     val === "domain" ||
     val === "email" ||
     val === "web" ||
@@ -77,49 +76,84 @@ export function ToolsHubClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const param = searchParams.get("tool");
-  const active: ToolKey = isToolKey(param) ? param : "domain";
+  const active: ToolKey = isToolKey(param) ? param : "summary";
 
   function selectTool(next: ToolKey) {
-    router.replace(`/tools?tool=${next}`, { scroll: false });
+    if (next === "summary") {
+      router.replace("/tools", { scroll: false });
+    } else {
+      router.replace(`/tools?tool=${next}`, { scroll: false });
+    }
   }
 
   return (
     <div className="space-y-8">
-      {/* Tool Navigation Grid */}
-      <div className="grid gap-2 border border-hair bg-surface p-2 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOL_TABS.map((t) => {
-          const isCurrent = active === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => selectTool(t.id)}
-              className={`p-3.5 text-left transition-colors cursor-pointer ${
-                isCurrent
-                  ? "bg-accent text-paper"
-                  : "bg-paper text-ink-secondary hover:text-ink"
-              }`}
-            >
-              <span className="block font-mono text-[11px] uppercase tracking-wider opacity-80">
-                {t.code}
-              </span>
-              <span className="mt-0.5 block font-display text-sm font-bold">
-                {t.title}
-              </span>
-              <span
-                className={`mt-1 block text-xs ${
-                  isCurrent ? "text-paper/80" : "text-mute"
+      {/* Tool Navigation: Default Executive Summary + 6 Deep Tools */}
+      <div className="space-y-2 border border-hair bg-surface p-2">
+        <button
+          type="button"
+          onClick={() => selectTool("summary")}
+          className={`w-full p-4 text-left transition-colors cursor-pointer flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between ${
+            active === "summary"
+              ? "bg-accent text-paper"
+              : "bg-paper text-ink-secondary hover:text-ink"
+          }`}
+        >
+          <div>
+            <span className="block font-mono text-[11px] uppercase tracking-wider opacity-85">
+              00 // START HERE — DEFAULT OVERVIEW
+            </span>
+            <span className="mt-0.5 block font-display text-base font-bold">
+              Executive Summary (All Public Checks Explained Simply)
+            </span>
+          </div>
+          <span
+            className={`font-mono text-xs ${
+              active === "summary" ? "text-paper/90" : "text-accent-text"
+            }`}
+          >
+            Domain + Email + Website in plain English →
+          </span>
+        </button>
+
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {SPECIFIC_TABS.map((t) => {
+            const isCurrent = active === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => selectTool(t.id)}
+                className={`p-3.5 text-left transition-colors cursor-pointer ${
+                  isCurrent
+                    ? "bg-accent text-paper"
+                    : "bg-paper text-ink-secondary hover:text-ink"
                 }`}
               >
-                {t.tagline}
-              </span>
-            </button>
-          );
-        })}
+                <span className="block font-mono text-[11px] uppercase tracking-wider opacity-80">
+                  {t.code}
+                </span>
+                <span className="mt-0.5 block font-display text-sm font-bold">
+                  {t.title}
+                </span>
+                <span
+                  className={`mt-1 block text-xs ${
+                    isCurrent ? "text-paper/80" : "text-mute"
+                  }`}
+                >
+                  {t.tagline}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Active Tool Panel */}
       <div>
+        {active === "summary" && (
+          <ExecutiveSummaryPanel onSelectTool={(t) => selectTool(t)} />
+        )}
         {active === "domain" && <DomainVerifyPanel />}
         {active === "email" && <EmailSecurityPanel />}
         {active === "web" && <WebSecurityPanel />}
@@ -133,13 +167,20 @@ export function ToolsHubClient() {
                   Local Office Network Audit // proc0_audit.py
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-                  Want to scan your office router, DNS speed &amp; combined score?
+                  Want to scan your office router, DNS speed &amp; combined
+                  score?
                 </h2>
                 <p className="mt-2 text-sm text-ink-secondary">
                   Run our combined Domain + Email + Web + Office LAN checkup on
-                  the <Link href="/checkup" className="text-accent-text underline">Checkup Page</Link>,
-                  or download the zero-dependency Python script to inspect your
-                  internal office Wi-Fi gateway and PC firewall directly.
+                  the{" "}
+                  <Link
+                    href="/checkup"
+                    className="text-accent-text underline"
+                  >
+                    Checkup Page
+                  </Link>
+                  , or download the zero-dependency Python script to inspect
+                  your internal office Wi-Fi gateway and PC firewall directly.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">

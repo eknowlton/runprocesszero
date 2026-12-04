@@ -356,7 +356,7 @@ export default function Home() {
                   href="/tools"
                   className="inline-flex items-center justify-center bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text shrink-0 self-start"
                 >
-                  Launch Tools Suite →
+                  Run Executive Summary &amp; Tools →
                 </Link>
               </div>
 

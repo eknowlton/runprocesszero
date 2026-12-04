@@ -1,10 +1,10 @@
-import * as dns from "node:dns/promises";
 import {
   CheckStatus,
   detectMailProvider,
-  inspectTls,
+  fetchHttpsFollowingLocalRedirects,
   isPrivateOrReservedIp,
-  safeDns,
+  parseMxRecords,
+  queryDohRecords,
   safeFetchHeadOrGet,
 } from "@/lib/checkup";
 
@@ -76,7 +76,8 @@ function extractRdapRegistrar(rdap: RdapResponse): string {
   const props = registrarEntity?.vcardArray?.[1];
   if (Array.isArray(props)) {
     const fnProp = props.find(
-      (item) => Array.isArray(item) && item[0] === "fn" && typeof item[3] === "string"
+      (item) =>
+        Array.isArray(item) && item[0] === "fn" && typeof item[3] === "string"
     );
     if (fnProp && typeof fnProp[3] === "string") {
       return fnProp[3];
@@ -89,13 +90,10 @@ export async function verifyDomainOwnership(
   domain: string
 ): Promise<DomainVerifyReport> {
   const [ipv4, ipv6, nsRecords, caaRecords, rdapRes] = await Promise.all([
-    safeDns(() => dns.resolve4(domain), [] as string[]),
-    safeDns(() => dns.resolve6(domain), [] as string[]),
-    safeDns(() => dns.resolveNs(domain), [] as string[]),
-    safeDns(
-      () => dns.resolveCaa(domain),
-      [] as { critical: number; issue?: string; issuewild?: string; iodef?: string }[]
-    ),
+    queryDohRecords(domain, "A"),
+    queryDohRecords(domain, "AAAA"),
+    queryDohRecords(domain, "NS"),
+    queryDohRecords(domain, "CAA"),
     fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, {
       signal: AbortSignal.timeout(4500),
       headers: { Accept: "application/rdap+json, application/json" },
@@ -140,9 +138,6 @@ export async function verifyDomainOwnership(
   const transferLocked = statuses.some((s) =>
     s.toLowerCase().replace(/\s+/g, "").includes("clienttransferprohibited")
   );
-  const caaList = caaRecords.map(
-    (c) => c.issue || c.issuewild || c.iodef || "caa"
-  );
 
   const findings: ToolFinding[] = [];
 
@@ -160,7 +155,8 @@ export async function verifyDomainOwnership(
     findings.push({
       id: "dom-expiry",
       label: "Domain Expiration",
-      status: daysUntilExpiry < 30 ? "fail" : daysUntilExpiry < 90 ? "warn" : "pass",
+      status:
+        daysUntilExpiry < 30 ? "fail" : daysUntilExpiry < 90 ? "warn" : "pass",
       summary:
         daysUntilExpiry < 0
           ? `Domain expired ${Math.abs(daysUntilExpiry)} days ago.`
@@ -201,7 +197,8 @@ export async function verifyDomainOwnership(
   findings.push({
     id: "dom-ns",
     label: "Nameserver Redundancy",
-    status: nsRecords.length >= 2 ? "pass" : nsRecords.length === 1 ? "warn" : "fail",
+    status:
+      nsRecords.length >= 2 ? "pass" : nsRecords.length === 1 ? "warn" : "fail",
     summary:
       nsRecords.length >= 2
         ? `${nsRecords.length} authoritative nameservers active.`
@@ -223,13 +220,13 @@ export async function verifyDomainOwnership(
   findings.push({
     id: "dom-caa",
     label: "SSL Certificate Lock (CAA)",
-    status: caaList.length > 0 ? "pass" : "info",
+    status: caaRecords.length > 0 ? "pass" : "info",
     summary:
-      caaList.length > 0
-        ? `CAA restricts SSL issuance to: ${caaList.join(", ")}.`
+      caaRecords.length > 0
+        ? `CAA restricts SSL issuance to: ${caaRecords.join(", ")}.`
         : "No CAA record set—any public Certificate Authority could issue SSL if tricked.",
     recommendation:
-      caaList.length === 0
+      caaRecords.length === 0
         ? "Add a CAA DNS record authorizing only your chosen SSL certificate issuer."
         : undefined,
   });
@@ -239,7 +236,7 @@ export async function verifyDomainOwnership(
   await Promise.all(
     remoteSubs.map(async (sub) => {
       const fqdn = `${sub}.${domain}`;
-      const ips = await safeDns(() => dns.resolve4(fqdn), [] as string[]);
+      const ips = await queryDohRecords(fqdn, "A");
       if (ips.length > 0) exposed.push(`${fqdn} (${ips[0]})`);
     })
   );
@@ -271,7 +268,7 @@ export async function verifyDomainOwnership(
     nameservers: nsRecords,
     ipv4,
     ipv6,
-    caaRecords: caaList,
+    caaRecords,
     findings,
   };
 }
@@ -281,23 +278,22 @@ export async function verifyEmailSecurity(
   customSelector?: string
 ): Promise<EmailVerifyReport> {
   const [mxRaw, txtRaw, dmarcRaw, mtaStsRaw, bimiRaw] = await Promise.all([
-    safeDns(() => dns.resolveMx(domain), [] as { exchange: string; priority: number }[]),
-    safeDns(() => dns.resolveTxt(domain), [] as string[][]),
-    safeDns(() => dns.resolveTxt(`_dmarc.${domain}`), [] as string[][]),
-    safeDns(() => dns.resolveTxt(`_mta-sts.${domain}`), [] as string[][]),
-    safeDns(() => dns.resolveTxt(`default._bimi.${domain}`), [] as string[][]),
+    queryDohRecords(domain, "MX"),
+    queryDohRecords(domain, "TXT"),
+    queryDohRecords(`_dmarc.${domain}`, "TXT"),
+    queryDohRecords(`_mta-sts.${domain}`, "TXT"),
+    queryDohRecords(`default._bimi.${domain}`, "TXT"),
   ]);
 
-  const mxRecords = mxRaw.slice().sort((a, b) => a.priority - b.priority);
+  const mxRecords = parseMxRecords(mxRaw);
   const mailProvider = detectMailProvider(mxRecords.map((m) => m.exchange));
 
-  const flatTxts = txtRaw.map((c) => c.join(""));
-  const spfRecords = flatTxts.filter((t) => t.toLowerCase().startsWith("v=spf1"));
+  const spfRecords = txtRaw.filter((t) => t.toLowerCase().startsWith("v=spf1"));
   const spfRecord = spfRecords[0];
 
-  const dmarcRecords = dmarcRaw
-    .map((c) => c.join(""))
-    .filter((t) => t.toLowerCase().startsWith("v=dmarc1"));
+  const dmarcRecords = dmarcRaw.filter((t) =>
+    t.toLowerCase().startsWith("v=dmarc1")
+  );
   const dmarcRecord = dmarcRecords[0];
 
   const selectors = [
@@ -325,19 +321,15 @@ export async function verifyEmailSecurity(
     selectors.map(async (sel) => {
       const host = `${sel}._domainkey.${domain}`;
       const [txts, cnames] = await Promise.all([
-        safeDns(() => dns.resolveTxt(host), [] as string[][]),
-        safeDns(() => dns.resolveCname(host), [] as string[]),
+        queryDohRecords(host, "TXT"),
+        queryDohRecords(host, "CNAME"),
       ]);
-      if (
-        cnames.length > 0 ||
-        txts.some((c) => c.join("").toLowerCase().includes("p="))
-      ) {
+      if (cnames.length > 0 || txts.some((t) => t.toLowerCase().includes("p="))) {
         dkimSelectorsFound.push(sel);
       }
     })
   );
 
-  // Estimate SPF DNS lookup mechanisms (RFC 7208 max 10)
   let spfLookupEstimate = 0;
   if (spfRecord) {
     const tokens = spfRecord.toLowerCase().split(/\s+/);
@@ -367,7 +359,8 @@ export async function verifyEmailSecurity(
       mxRecords.length > 0
         ? `Mail routes via ${mailProvider} (${mxRecords.length} MX record${mxRecords.length > 1 ? "s" : ""}).`
         : "No MX records found on this domain.",
-    detail: mxRecords.map((m) => `${m.priority} ${m.exchange}`).join("\n") || undefined,
+    detail:
+      mxRecords.map((m) => `${m.priority} ${m.exchange}`).join("\n") || undefined,
   });
 
   let spfOk = false;
@@ -376,7 +369,8 @@ export async function verifyEmailSecurity(
       id: "spf",
       label: "SPF Sender Authorization",
       status: "fail",
-      summary: "No SPF record published. Anyone can try forging email from your domain.",
+      summary:
+        "No SPF record published. Anyone can try forging email from your domain.",
       recommendation:
         "Add a TXT record for your mail provider (use our SPF & DMARC Builder below).",
     });
@@ -396,7 +390,8 @@ export async function verifyEmailSecurity(
         id: "spf",
         label: "SPF Sender Authorization",
         status: "fail",
-        summary: "SPF ends in +all, letting any server worldwide send mail as your company.",
+        summary:
+          "SPF ends in +all, letting any server worldwide send mail as your company.",
         recommendation: "Change +all to ~all or -all immediately.",
         detail: spfRecord,
       });
@@ -409,7 +404,10 @@ export async function verifyEmailSecurity(
         recommendation: "Remove unused include: entries or flatten IP ranges.",
         detail: spfRecord,
       });
-    } else if (low.includes("?all") || (!low.includes("-all") && !low.includes("~all"))) {
+    } else if (
+      low.includes("?all") ||
+      (!low.includes("-all") && !low.includes("~all"))
+    ) {
       findings.push({
         id: "spf",
         label: "SPF Sender Authorization",
@@ -439,13 +437,15 @@ export async function verifyEmailSecurity(
       id: "dmarc",
       label: "DMARC Anti-Spoofing Policy",
       status: "fail",
-      summary: "No DMARC record found. Receiving servers don't know to block forged emails.",
+      summary:
+        "No DMARC record found. Receiving servers don't know to block forged emails.",
       recommendation:
         "Publish a _dmarc TXT record starting with p=none + rua=, then step up to p=quarantine or p=reject.",
     });
   } else {
-    const polMatch = dmarcRecord.toLowerCase().match(/\bp=(none|quarantine|reject)\b/);
-    const pol = polMatch?.[1] ?? "unknown";
+    const pol =
+      dmarcRecord.toLowerCase().match(/\bp=(none|quarantine|reject)\b/)?.[1] ??
+      "unknown";
     if (pol === "quarantine" || pol === "reject") {
       dmarcEnforced = true;
       findings.push({
@@ -461,7 +461,8 @@ export async function verifyEmailSecurity(
         label: "DMARC Anti-Spoofing Policy",
         status: "warn",
         summary: `DMARC is monitoring-only (p=${pol})—spoofed emails still reach inboxes.`,
-        recommendation: "Review DMARC reports, then move to p=quarantine or p=reject.",
+        recommendation:
+          "Review DMARC reports, then move to p=quarantine or p=reject.",
         detail: dmarcRecord,
       });
     }
@@ -481,12 +482,8 @@ export async function verifyEmailSecurity(
         : undefined,
   });
 
-  const hasMtaSts = mtaStsRaw.some((c) =>
-    c.join("").toLowerCase().includes("v=stsv1")
-  );
-  const hasBimi = bimiRaw.some((c) =>
-    c.join("").toLowerCase().includes("v=bimi1")
-  );
+  const hasMtaSts = mtaStsRaw.some((t) => t.toLowerCase().includes("v=stsv1"));
+  const hasBimi = bimiRaw.some((t) => t.toLowerCase().includes("v=bimi1"));
 
   findings.push({
     id: "transport",
@@ -520,8 +517,8 @@ export async function verifyWebsiteSecurity(
   domain: string
 ): Promise<WebVerifyReport> {
   const [apexV4, wwwV4] = await Promise.all([
-    safeDns(() => dns.resolve4(domain), [] as string[]),
-    safeDns(() => dns.resolve4(`www.${domain}`), [] as string[]),
+    queryDohRecords(domain, "A"),
+    queryDohRecords(`www.${domain}`, "A"),
   ]);
 
   if ([...apexV4, ...wwwV4].some((ip) => isPrivateOrReservedIp(ip))) {
@@ -530,71 +527,42 @@ export async function verifyWebsiteSecurity(
     );
   }
 
-  const webHost = apexV4.length > 0 ? domain : wwwV4.length > 0 ? `www.${domain}` : "";
+  const webHost =
+    apexV4.length > 0 ? domain : wwwV4.length > 0 ? `www.${domain}` : "";
   if (!webHost) {
-    throw new Error(`No public website A record found for ${domain} or www.${domain}.`);
+    throw new Error(
+      `No public website A record found for ${domain} or www.${domain}.`
+    );
   }
 
-  const [tlsInfo, httpRes, secTxtRes, robotsRes] = await Promise.all([
-    inspectTls(webHost),
-    safeFetchHeadOrGet(`http://${webHost}/`, "HEAD"),
-    safeFetchHeadOrGet(`https://${webHost}/.well-known/security.txt`, "HEAD"),
-    safeFetchHeadOrGet(`https://${webHost}/robots.txt`, "HEAD"),
-  ]);
+  const [{ response: httpRes }, httpsResult, { response: secTxtRes }, { response: robotsRes }] =
+    await Promise.all([
+      safeFetchHeadOrGet(`http://${webHost}/`, "HEAD"),
+      fetchHttpsFollowingLocalRedirects(webHost, domain),
+      safeFetchHeadOrGet(`https://${webHost}/.well-known/security.txt`, "HEAD"),
+      safeFetchHeadOrGet(`https://${webHost}/robots.txt`, "HEAD"),
+    ]);
 
-  let targetUrl = `https://${webHost}/`;
-  let httpsRes: Response | null = null;
-  for (let hop = 0; hop < 3; hop++) {
-    const res = await safeFetchHeadOrGet(targetUrl, "GET");
-    if (!res) break;
-    httpsRes = res;
-    if (res.status >= 300 && res.status < 400) {
-      const loc = res.headers.get("location");
-      if (!loc) break;
-      try {
-        const nextUrl = new URL(loc, targetUrl);
-        const nextHost = nextUrl.hostname.toLowerCase();
-        if (
-          nextUrl.protocol === "https:" &&
-          (nextHost === domain || nextHost === `www.${domain}`)
-        ) {
-          targetUrl = nextUrl.toString();
-          continue;
-        }
-      } catch {
-        break;
-      }
-    }
-    break;
-  }
-
+  const httpsRes = httpsResult.response;
   const findings: ToolFinding[] = [];
+  const tlsTrusted = Boolean(httpsRes);
 
-  if (!tlsInfo.reachable) {
+  if (!httpsRes) {
     findings.push({
       id: "web-tls",
-      label: "SSL / TLS Certificate",
+      label: "SSL / HTTPS Trust",
       status: "fail",
-      summary: `Could not complete TLS handshake on ${webHost}:443.`,
-      recommendation: "Verify SSL is installed and port 443 is open on your web host.",
-      detail: tlsInfo.authError,
-    });
-  } else if (!tlsInfo.authorized || (tlsInfo.daysRemaining ?? 0) < 0) {
-    findings.push({
-      id: "web-tls",
-      label: "SSL / TLS Certificate",
-      status: "fail",
-      summary: `SSL certificate failed browser trust validation (${tlsInfo.authError || "expired or self-signed"}).`,
-      recommendation: "Renew or reissue your SSL certificate immediately.",
+      summary: `Could not complete a trusted HTTPS request to ${webHost}.`,
+      recommendation:
+        "Verify SSL is installed, not expired, and port 443 is open on your web host.",
+      detail: httpsResult.error,
     });
   } else {
-    const days = tlsInfo.daysRemaining ?? 0;
     findings.push({
       id: "web-tls",
-      label: "SSL / TLS Certificate",
-      status: days < 21 ? "warn" : "pass",
-      summary: `Valid ${tlsInfo.protocol ?? "TLS"} certificate (${days} days remaining, issuer: ${tlsInfo.issuer}).`,
-      recommendation: days < 21 ? "Verify automatic SSL renewal is active." : undefined,
+      label: "SSL / HTTPS Trust",
+      status: "pass",
+      summary: `Trusted HTTPS connection succeeded on ${webHost} (HTTP ${httpsRes.status}).`,
     });
   }
 
@@ -622,7 +590,8 @@ export async function verifyWebsiteSecurity(
       label: "HTTP → HTTPS Redirect",
       status: "warn",
       summary: `HTTP returned ${httpRes.status} instead of redirecting directly to HTTPS.`,
-      recommendation: "Configure a permanent 301/308 redirect from http:// to https://.",
+      recommendation:
+        "Configure a permanent 301/308 redirect from http:// to https://.",
     });
   }
 
@@ -642,7 +611,10 @@ export async function verifyWebsiteSecurity(
       name: "X-Frame-Options",
       present: Boolean(
         hdrs?.get("x-frame-options") ||
-          hdrs?.get("content-security-policy")?.toLowerCase().includes("frame-ancestors")
+          hdrs
+            ?.get("content-security-policy")
+            ?.toLowerCase()
+            .includes("frame-ancestors")
       ),
       value: hdrs?.get("x-frame-options") ?? undefined,
     },
@@ -664,16 +636,15 @@ export async function verifyWebsiteSecurity(
   ];
 
   const presentCount = headerChecks.filter((h) => h.present).length;
-  const headerGrade: WebVerifyReport["headerGrade"] =
-    !tlsInfo.reachable || !tlsInfo.authorized
-      ? "F"
-      : presentCount >= 5
-        ? "A"
-        : presentCount >= 4
-          ? "B"
-          : presentCount >= 2
-            ? "C"
-            : "D";
+  const headerGrade: WebVerifyReport["headerGrade"] = !tlsTrusted
+    ? "F"
+    : presentCount >= 5
+      ? "A"
+      : presentCount >= 4
+        ? "B"
+        : presentCount >= 2
+          ? "C"
+          : "D";
 
   const poweredBy = hdrs?.get("x-powered-by");
   const serverHdr = hdrs?.get("server");
@@ -683,7 +654,8 @@ export async function verifyWebsiteSecurity(
       label: "Stack Fingerprinting",
       status: "info",
       summary: `X-Powered-By advertises "${poweredBy}".`,
-      recommendation: "Strip X-Powered-By headers in your web server or framework config.",
+      recommendation:
+        "Strip X-Powered-By headers in your web server or framework config.",
     });
   } else if (serverHdr) {
     findings.push({
@@ -708,11 +680,261 @@ export async function verifyWebsiteSecurity(
     webHost,
     checkedAt: new Date().toISOString(),
     headerGrade,
-    tlsProtocol: tlsInfo.protocol,
-    certIssuer: tlsInfo.issuer,
-    certValidTo: tlsInfo.validTo,
-    certDaysRemaining: tlsInfo.daysRemaining,
+    tlsProtocol: tlsTrusted ? "TLS (Verified)" : undefined,
     headers: headerChecks,
     findings,
+  };
+}
+
+export interface ExecutiveActionItem {
+  id: string;
+  severity: "urgent" | "recommended";
+  area: "Domain" | "Email" | "Website";
+  title: string;
+  plainMeaning: string;
+  nextStep: string;
+  toolKey: "domain" | "email" | "web";
+}
+
+export interface ExecutiveAreaSnapshot {
+  key: "domain" | "email" | "web";
+  label: string;
+  status: "solid" | "attention" | "action";
+  headline: string;
+  plainNote: string;
+}
+
+export interface ExecutiveSummaryReport {
+  domain: string;
+  checkedAt: string;
+  overallScore: number;
+  verdictLabel: "Strong Foundation" | "Needs a Few Fixes" | "Action Needed Soon";
+  narrative: string;
+  counts: {
+    pass: number;
+    warn: number;
+    fail: number;
+    info: number;
+  };
+  areas: ExecutiveAreaSnapshot[];
+  priorities: ExecutiveActionItem[];
+  highlights: string[];
+}
+
+function summarizeAreaStatus(findings: ToolFinding[]): "solid" | "attention" | "action" {
+  if (findings.some((f) => f.status === "fail")) return "action";
+  if (findings.some((f) => f.status === "warn")) return "attention";
+  return "solid";
+}
+
+function toPlainMeaning(finding: ToolFinding, area: "Domain" | "Email" | "Website"): string {
+  switch (finding.id) {
+    case "spf":
+      return "Your domain doesn't clearly list which servers are allowed to send email for you—making it easier for scammers to fake emails from your company or for real emails to land in spam.";
+    case "dmarc":
+      return "Even if a scammer spoofs your company name on a fake invoice or wire request, outside inboxes aren't told to block it. Cyber insurers routinely check for this.";
+    case "dkim":
+      return "We didn't detect a standard digital email signature, which helps prove your outgoing emails weren't tampered with in transit.";
+    case "dom-expiry":
+      return "Your domain name is close to expiring. If a domain lapses, both your website and company email go dark immediately.";
+    case "dom-lock":
+      return "A domain transfer lock wasn't confirmed. Keeping it locked stops anyone from moving your domain away from your account if a password leaks.";
+    case "dom-ns":
+      return "Your domain doesn't have redundant DNS servers, which creates a single point of failure for email and your website.";
+    case "dom-subdomains":
+      return "Remote-access web addresses (like VPN or remote desktop) are visible in public DNS, so attackers know where to knock if MFA isn't enforced.";
+    case "web-tls":
+      return "Visitors trying to reach your website over HTTPS ran into an SSL security error, which triggers scary browser warnings and drives customers away.";
+    case "web-redirect":
+      return "People typing your web address without 'https://' aren't automatically redirected to the encrypted version of your site.";
+    default:
+      return `${area} check flagged an item: ${finding.summary}`;
+  }
+}
+
+export async function runExecutiveSummary(
+  domain: string
+): Promise<ExecutiveSummaryReport> {
+  const [domRes, emailRes, webRes] = await Promise.allSettled([
+    verifyDomainOwnership(domain),
+    verifyEmailSecurity(domain),
+    verifyWebsiteSecurity(domain),
+  ]);
+
+  const dom = domRes.status === "fulfilled" ? domRes.value : null;
+  const email = emailRes.status === "fulfilled" ? emailRes.value : null;
+  const web = webRes.status === "fulfilled" ? webRes.value : null;
+
+  if (!dom && !email && !web) {
+    const firstErr =
+      (domRes.status === "rejected" && domRes.reason instanceof Error
+        ? domRes.reason.message
+        : "") || "Unable to verify this domain right now.";
+    throw new Error(firstErr);
+  }
+
+  const allFindings: { area: "Domain" | "Email" | "Website"; toolKey: "domain" | "email" | "web"; item: ToolFinding }[] = [
+    ...(dom?.findings.map((item) => ({ area: "Domain" as const, toolKey: "domain" as const, item })) ?? []),
+    ...(email?.findings.map((item) => ({ area: "Email" as const, toolKey: "email" as const, item })) ?? []),
+    ...(web?.findings.map((item) => ({ area: "Website" as const, toolKey: "web" as const, item })) ?? []),
+  ];
+
+  const counts = { pass: 0, warn: 0, fail: 0, info: 0 };
+  let earned = 0;
+  let possible = 0;
+
+  for (const { item } of allFindings) {
+    counts[item.status] += 1;
+    if (item.status === "pass") {
+      earned += 1;
+      possible += 1;
+    } else if (item.status === "warn") {
+      earned += 0.45;
+      possible += 1;
+    } else if (item.status === "fail") {
+      possible += 1;
+    }
+  }
+
+  const overallScore =
+    possible === 0 ? 100 : Math.round((earned / possible) * 100);
+  const verdictLabel: ExecutiveSummaryReport["verdictLabel"] =
+    counts.fail > 0 || overallScore < 60
+      ? "Action Needed Soon"
+      : counts.warn > 0 || overallScore < 85
+        ? "Needs a Few Fixes"
+        : "Strong Foundation";
+
+  // Area snapshots
+  const areas: ExecutiveAreaSnapshot[] = [];
+
+  if (dom) {
+    const st = summarizeAreaStatus(dom.findings);
+    areas.push({
+      key: "domain",
+      label: "Domain Ownership & Lock",
+      status: st,
+      headline: dom.registrar.startsWith("Unavailable")
+        ? "DNS active; verify registrar login"
+        : `Held at ${dom.registrar}`,
+      plainNote: dom.transferLocked
+        ? `Transfer lock is ON${typeof dom.daysUntilExpiry === "number" ? ` and domain renews in ${dom.daysUntilExpiry} days.` : "."}`
+        : `Make sure transfer lock is turned ON and auto-renew uses a company card.`,
+    });
+  }
+
+  if (email) {
+    const st = summarizeAreaStatus(email.findings);
+    areas.push({
+      key: "email",
+      label: "Email & Anti-Spoofing",
+      status: st,
+      headline: `${email.mailProvider} · ${email.spoofingRisk}`,
+      plainNote:
+        email.spoofingRisk === "Low Risk"
+          ? "SPF and DMARC are both enforcing, helping block fake invoice emails."
+          : email.spoofingRisk === "Moderate Risk"
+            ? "Basic mail routing works, but anti-spoofing rules aren't fully locked down yet."
+            : "Missing key anti-spoofing rules—scammers can try impersonating your domain.",
+    });
+  }
+
+  if (web) {
+    const st =
+      web.headerGrade === "F"
+        ? "action"
+        : web.headerGrade === "C" || web.headerGrade === "D"
+          ? "attention"
+          : summarizeAreaStatus(web.findings);
+    areas.push({
+      key: "web",
+      label: "Website & SSL Security",
+      status: st,
+      headline: `${web.tlsProtocol ? "HTTPS Active" : "SSL Issue"} · Header Grade ${web.headerGrade}`,
+      plainNote: web.tlsProtocol
+        ? `Visitors connect over an encrypted SSL connection (security header grade: ${web.headerGrade}).`
+        : "Your website did not complete a trusted HTTPS check and may show browser warnings.",
+    });
+  } else {
+    areas.push({
+      key: "web",
+      label: "Website & SSL Security",
+      status: "attention",
+      headline: "No public website detected",
+      plainNote: `No public website A record responded on ${domain} or www.${domain}.`,
+    });
+  }
+
+  // Prioritized plain-English action list (fails first, then warns)
+  const priorities: ExecutiveActionItem[] = [];
+  const actionable = allFindings
+    .filter((f) => f.item.status === "fail" || f.item.status === "warn")
+    .sort((a, b) => (a.item.status === "fail" ? -1 : 1) - (b.item.status === "fail" ? -1 : 1));
+
+  for (const { area, toolKey, item } of actionable) {
+    priorities.push({
+      id: `${toolKey}-${item.id}`,
+      severity: item.status === "fail" ? "urgent" : "recommended",
+      area,
+      title: item.label,
+      plainMeaning: toPlainMeaning(item, area),
+      nextStep:
+        item.recommendation ||
+        `Open the ${area} tool to review the technical details.`,
+      toolKey,
+    });
+  }
+
+  // Check if web headers were grade C/D/F even if individual findings passed
+  if (web && (web.headerGrade === "C" || web.headerGrade === "D")) {
+    const missingHdrs = web.headers
+      .filter((h) => !h.present)
+      .map((h) => h.name);
+    priorities.push({
+      id: "web-headers-grade",
+      severity: "recommended",
+      area: "Website",
+      title: `Browser Security Headers (Grade ${web.headerGrade})`,
+      plainMeaning: `Your website works over HTTPS, but is missing ${missingHdrs.length} protective browser rules (${missingHdrs.slice(0, 3).join(", ")}${missingHdrs.length > 3 ? ", etc." : ""}) that help block clickjacking and unsafe embeds.`,
+      nextStep:
+        "Have your web host or developer add the missing security headers—simple one-time configuration.",
+      toolKey: "web",
+    });
+  }
+
+  const highlights = allFindings
+    .filter((f) => f.item.status === "pass")
+    .slice(0, 5)
+    .map((f) => `${f.area}: ${f.item.summary}`);
+
+  // Build plain-English 2-3 sentence narrative
+  const urgentCount = priorities.filter((p) => p.severity === "urgent").length;
+  const recCount = priorities.filter((p) => p.severity === "recommended").length;
+
+  const emailSentence = email
+    ? `Your email runs through ${email.mailProvider} (${email.spoofingRisk.toLowerCase()}).`
+    : "We could not confirm your mail provider.";
+  const webSentence = web?.tlsProtocol
+    ? `Your website loads securely over HTTPS with a ${web.headerGrade} security-header grade.`
+    : web
+      ? "Your website ran into an HTTPS/SSL error that visitors will notice."
+      : "No public website responded on this domain.";
+  const actionSentence =
+    urgentCount > 0
+      ? `There ${urgentCount === 1 ? "is 1 urgent issue" : `are ${urgentCount} urgent issues`} worth fixing right away${recCount > 0 ? ` (plus ${recCount} quick cleanup item${recCount > 1 ? "s" : ""})` : ""}.`
+      : recCount > 0
+        ? `No urgent emergencies showed up, though there ${recCount === 1 ? "is 1 straightforward improvement" : `are ${recCount} straightforward improvements`} to tighten things up.`
+        : "Everything we can verify publicly looks clean and well-configured.";
+
+  return {
+    domain,
+    checkedAt: new Date().toISOString(),
+    overallScore,
+    verdictLabel,
+    narrative: `${emailSentence} ${webSentence} ${actionSentence}`,
+    counts,
+    areas,
+    priorities,
+    highlights,
   };
 }
