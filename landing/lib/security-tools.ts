@@ -732,7 +732,7 @@ function toPlainMeaning(finding: ToolFinding, area: "Domain" | "Email" | "Websit
     case "spf":
       return "Your domain doesn't clearly list which servers are allowed to send email for you—making it easier for scammers to fake emails from your company or for real emails to land in spam.";
     case "dmarc":
-      return "Even if a scammer spoofs your company name on a fake invoice or wire request, outside inboxes aren't told to block it. Cyber insurers routinely check for this.";
+      return "Even if a scammer spoofs your company name on a fake invoice or wire request, outside inboxes aren't told to block it. Third-party compliance reviews routinely check for this.";
     case "dkim":
       return "We didn't detect a standard digital email signature, which helps prove your outgoing emails weren't tampered with in transit.";
     case "dom-expiry":

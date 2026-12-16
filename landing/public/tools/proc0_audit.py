@@ -279,7 +279,7 @@ def audit_domain(domain: str) -> tuple[list[CheckResult], dict[str, Any]]:
                 pillar="proc0/sec",
                 label="DMARC Enforcement",
                 status="fail",
-                summary="No DMARC record found. Required by most cyber insurance policies.",
+                summary="No DMARC record found. Required by most third-party compliance standards.",
                 recommendation="Add a _dmarc TXT record (start with p=none + rua=, then move to p=quarantine or p=reject).",
             )
         )

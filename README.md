@@ -15,13 +15,13 @@ This repository holds the Next.js marketing site and free client security tools 
 ├── .github/workflows/       # GitHub Actions CI/CD to Cloudflare Workers (on push to master)
 ├── brand/                   # Brand & style guide + vectorized proc0 SVG marks
 ├── landing/                 # Next.js 16 (App Router) website, free web tools & Worker config
-│   ├── app/                 # Pages (/, /tools, /checkup, /brokers) & API route handlers
+│   ├── app/                 # Pages (/, /tools, /checkup) & API route handlers
 │   ├── components/          # UI sections, forms, and interactive security tool panels
 │   ├── lib/                 # Edge-safe DoH, RDAP, HTTPS/header inspection & SSRF guards
 │   ├── public/tools/        # Downloadable copy of proc0_audit.py served at /tools/proc0_audit.py
 │   ├── open-next.config.ts  # OpenNext Cloudflare adapter configuration
 │   └── wrangler.jsonc       # Cloudflare Worker configuration (runprocesszero-landing)
-├── marketing/               # SMB one-pager, broker partnership kit, outreach & checklist
+├── marketing/               # SMB one-pager, outreach templates & readiness checklist
 ├── process-zero-brand-kit/  # Canonical brand manual HTML, tokens.css, copy & logo masters
 └── tools/                   # Standalone zero-dependency Python 3 local audit CLI
 ```
@@ -41,7 +41,6 @@ Built with **Next.js 16.4.6** (App Router + Turbopack), **React 19**, and **Tail
   - Trust Pledge, straight-answer FAQ, transparent flat-rate pricing, 10-point interactive readiness checklist, and Init Checkup contact form (`#contact`)
 - **`/tools`** ([landing/app/tools/page.tsx](landing/app/tools/page.tsx)) — **Free Business Tools Hub** (defaults to the **Executive Summary** tool, with deep links via `?tool=summary|domain|email|web|marketing|phishing|passphrase|office`)
 - **`/checkup`** ([landing/app/checkup/page.tsx](landing/app/checkup/page.tsx)) — **Combined Readiness Checkup** (full domain/email/web report + JSON/Markdown/PDF export + `proc0_audit.py` download + 10-point internal scorecard)
-- **`/brokers`** ([landing/app/brokers/page.tsx](landing/app/brokers/page.tsx)) — Commercial insurance broker cyber-readiness partnership page
 
 ### API Endpoints (Cloudflare Workers Compatible)
 All server-side checks use Web-standard `fetch`, DNS-over-HTTPS (Cloudflare DoH with Google DoH fallback), and strict SSRF protections blocking private/loopback/reserved IP ranges:
@@ -79,7 +78,7 @@ Business owners can run these tools for free without creating an account:
    - Inspects pasted links without clicking (flags Punycode `xn--`, raw IP URLs, `@` credential tricks, URL shorteners, and deep subdomain spoofing) and reads pasted email headers (`Authentication-Results`, `From` vs `Reply-To` domain mismatches).
 6. **Passphrase & Wi-Fi Key Generator (`/tools?tool=passphrase`)** *(100% browser-local)*
    - Uses `crypto.getRandomValues()` in the browser to generate 4–6 word admin passphrases and 20-character WPA2/WPA3 Wi-Fi keys.
-7. **10-Point Office & Cyber Insurance Scorecard (`/tools?tool=office` or `/#process`)**
+7. **10-Point Office & Compliance Readiness Scorecard (`/tools?tool=office` or `/#process`)**
    - Interactive internal self-check covering MFA, former-staff offboarding, managed EDR/MDR, tested M365 backups, patching, segmented Wi-Fi, and domain ownership.
 
 ### 2. Local Office Network & PC Audit Script (`tools/proc0_audit.py`)
@@ -163,6 +162,5 @@ Optional Wrangler variables in [landing/wrangler.jsonc](landing/wrangler.jsonc):
 - **Original Brand Kit:** [process-zero-brand-kit/README.md](process-zero-brand-kit/README.md) and [process-zero-brand-kit/proc0-brand-guide.html](process-zero-brand-kit/proc0-brand-guide.html)
 - **Marketing Collateral:**
   - [marketing/ONE_PAGER_SMB.md](marketing/ONE_PAGER_SMB.md) — Printable SMB sales sheet & pricing overview
-  - [marketing/INSURANCE_BROKER_PARTNERSHIP.md](marketing/INSURANCE_BROKER_PARTNERSHIP.md) — Commercial insurance broker referral pitch
   - [marketing/OUTREACH_TEMPLATES.md](marketing/OUTREACH_TEMPLATES.md) — Warm, cold, and post-checkup email templates
-  - [marketing/READINESS_CHECKLIST.md](marketing/READINESS_CHECKLIST.md) — 10-point office & cyber insurance readiness leave-behind
+  - [marketing/READINESS_CHECKLIST.md](marketing/READINESS_CHECKLIST.md) — 10-point office & compliance readiness leave-behind

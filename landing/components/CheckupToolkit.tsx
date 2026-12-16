@@ -512,7 +512,7 @@ python3 proc0_audit.py --lan`}
         </div>
       )}
 
-      {/* Tab 3: Office & Cyber Insurance Self-Check */}
+      {/* Tab 3: Office & Compliance Self-Check */}
       {tab === "internal" && (
         <CheckupProvider>
           <div className="border border-hair bg-surface p-6 sm:p-8">
@@ -520,7 +520,7 @@ python3 proc0_audit.py --lan`}
               eyebrow="Internal Office &amp; Cloud Readiness"
               title="The 10 things automated scanners can&apos;t verify for you."
             >
-              Most breaches—and most failed cyber insurance applications—come
+              Most breaches—and most failed third-party compliance audits—come
               down to internal habits: missing MFA, un-tested Microsoft 365
               backups, former employees still having logins, or guest Wi-Fi
               sharing the same network as your billing PCs.

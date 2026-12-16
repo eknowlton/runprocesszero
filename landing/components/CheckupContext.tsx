@@ -5,10 +5,9 @@ import type { DomainTrustReport } from "@/lib/domain-check";
 
 export type InquiryTopic =
   | "Init Checkup (IT + Security + Web)"
-  | "Cyber Insurance Readiness (proc0/sec)"
+  | "Third-Party Compliance Readiness (proc0/sec)"
   | "Office Network & Hardware (proc0/net)"
-  | "Website Care or Build (proc0/sys)"
-  | "Insurance Broker Partnership";
+  | "Website Care or Build (proc0/sys)";
 
 interface CheckupContextValue {
   domainSummary: string;
@@ -48,7 +47,7 @@ export function CheckupProvider({ children }: { children: React.ReactNode }) {
     );
     setPreferredTopic(
       hasSecGap
-        ? "Cyber Insurance Readiness (proc0/sec)"
+        ? "Third-Party Compliance Readiness (proc0/sec)"
         : "Init Checkup (IT + Security + Web)"
     );
     scrollToContact();

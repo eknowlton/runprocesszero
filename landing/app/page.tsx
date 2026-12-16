@@ -12,14 +12,14 @@ import { CONTACT_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 const PILLARS = [
   {
     code: "proc0/sec",
-    title: "Cybersecurity & Insurance Readiness",
+    title: "Cybersecurity & Compliance Readiness",
     summary:
-      "Sensible guardrails that keep threats out without locking your team out—plus the exact controls commercial insurance carriers now require.",
+      "Sensible guardrails that keep threats out without locking your team out—plus the technical controls and documentation required for third-party compliance.",
     items: [
       "MFA across Microsoft 365 & Google Workspace",
       "Managed EDR/MDR endpoint monitoring",
       "Immutable M365 & off-site server backups",
-      "SPF, DKIM, DMARC & underwriting forms",
+      "SPF, DKIM, DMARC & compliance questionnaires",
     ],
   },
   {
@@ -61,7 +61,7 @@ const PLANS = [
       "24/7 monitoring & automated OS/app patching",
       "Managed EDR antivirus, MFA & email security (SPF/DKIM/DMARC)",
       "Automated M365 / Google Workspace cloud backups",
-      "Firewall & Wi-Fi monitoring + cyber insurance basics",
+      "Firewall & Wi-Fi monitoring + compliance readiness basics",
     ],
   },
   {
@@ -75,7 +75,7 @@ const PLANS = [
       "Everything in Essentials",
       "On-site support (PCs, printers, network gear)",
       "24/7 MDR monitoring + off-site server backups",
-      "Cyber insurance readiness & carrier form handling",
+      "Third-party compliance readiness & questionnaire support",
       "Company website hosting, SSL, backups & monthly edits",
     ],
   },
@@ -188,7 +188,7 @@ export default function Home() {
                   Friendly support, serious security, and networks that actually
                   behave. <strong className="font-semibold text-ink">Process Zero</strong>{" "}
                   gives 5–50 person businesses between Syracuse and Watertown one
-                  direct engineer for office IT, cyber insurance readiness, and
+                  direct engineer for office IT, third-party compliance readiness, and
                   your company website—with month-to-month terms and zero lock-in.
                 </p>
 
@@ -333,12 +333,6 @@ export default function Home() {
                     Full Combined Checkup &amp; LAN CLI →
                   </Link>
                 </div>
-                <Link
-                  href="/brokers"
-                  className="font-mono text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
-                >
-                  Insurance Broker Readiness Kit →
-                </Link>
               </div>
             </div>
           </section>
@@ -445,27 +439,22 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* Cyber Insurance Readiness boundary */}
+              {/* Third-party compliance readiness boundary */}
               <div className="mt-6 flex flex-col gap-3 border border-hair bg-surface px-5 py-4 text-sm text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <span className="font-mono text-xs uppercase tracking-wider text-success-text font-semibold mr-2">
-                    [BOUNDARY]
+                    [SCOPE]
                   </span>
                   <strong className="font-semibold text-ink">
-                    Cyber Insurance Readiness, Not Policy Brokerage:
+                    Technical Controls &amp; Third-Party Compliance Readiness:
                   </strong>{" "}
                   Through <code className="font-mono text-accent-text">proc0/sec</code>,
-                  we deploy the technical controls insurance carriers ask for
-                  (MFA, EDR/MDR, immutable backups, patching) and fill out the
-                  technical portions of underwriting questionnaires. We are not
-                  an insurance broker and never claim 100% breach immunity.
+                  we deploy and document the technical controls required for
+                  third-party compliance reviews (MFA, EDR/MDR, immutable backups,
+                  patching) and complete the technical portions of vendor and
+                  compliance questionnaires. We focus on practical technical
+                  readiness and never claim 100% breach immunity.
                 </div>
-                <Link
-                  href="/brokers"
-                  className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent shrink-0"
-                >
-                  For Brokers →
-                </Link>
               </div>
             </div>
           </section>

@@ -205,7 +205,7 @@ export function DomainTrustChecker({
                     {item.plainEnglish}
                   </p>
                   <p className="mt-2 font-mono text-xs text-mute">
-                    Underwriting note: {item.insuranceImpact}
+                    Compliance note: {item.complianceImpact}
                   </p>
 
                   {showEvidence && (

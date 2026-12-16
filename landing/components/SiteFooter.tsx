@@ -25,12 +25,6 @@ export function SiteFooter() {
             >
               Full Checkup
             </Link>
-            <Link
-              href="/brokers"
-              className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
-            >
-              Insurance Broker Readiness
-            </Link>
           </div>
           <p className="font-mono text-xs text-mute">
             Month-to-month · Client-owned domains &amp; accounts · I-81 Corridor, NY

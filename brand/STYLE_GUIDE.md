@@ -28,7 +28,7 @@
 
 ### Guardrails
 - **Avoid AI-template fluff:** No *"empowering", "cutting-edge", "AI-driven", "seamless", "synergy", "digital transformation"*, or fake enterprise claims.
-- **Cyber insurance wording:** Always position `proc0/sec` as **cyber insurance readiness & technical controls management**. Never act as an insurance broker or claim 100% breach immunity.
+- **Compliance wording:** Always position `proc0/sec` as **third-party compliance readiness & technical controls management**. Never claim 100% breach immunity.
 
 ---
 

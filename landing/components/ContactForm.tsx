@@ -8,10 +8,9 @@ import {
 
 const TOPICS: InquiryTopic[] = [
   "Init Checkup (IT + Security + Web)",
-  "Cyber Insurance Readiness (proc0/sec)",
+  "Third-Party Compliance Readiness (proc0/sec)",
   "Office Network & Hardware (proc0/net)",
   "Website Care or Build (proc0/sys)",
-  "Insurance Broker Partnership",
 ];
 
 export function ContactForm({
@@ -329,7 +328,6 @@ export function ContactForm({
             <option>5–15 seats</option>
             <option>16–35 seats</option>
             <option>36–50 seats</option>
-            <option>Broker / Partner Referral</option>
           </select>
         </div>
       </div>
@@ -372,7 +370,7 @@ export function ContactForm({
           rows={3}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="e.g., Cyber insurance renewal needs MFA + backups, our office printer keeps dropping, or nobody has touched our website since 2021."
+          placeholder="e.g., Third-party compliance review needs MFA + backups, our office printer keeps dropping, or nobody has touched our website since 2021."
           className="mt-1.5 w-full border border-hair bg-paper px-3 py-2 text-sm text-ink placeholder:text-mute/60 focus:border-accent focus:outline-none"
         />
       </div>

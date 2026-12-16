@@ -7,7 +7,7 @@ export interface DomainCheckItem {
   status: CheckStatus;
   headline: string;
   plainEnglish: string;
-  insuranceImpact: string;
+  complianceImpact: string;
   evidence: string;
 }
 
@@ -130,8 +130,8 @@ function analyzeSpf(txtRecords: string[]): DomainCheckItem {
       headline: "No SPF record found",
       plainEnglish:
         "Your domain does not publish a list of approved mail servers. Anyone on the internet can try sending email pretending to be your company.",
-      insuranceImpact:
-        "Common cyber insurance flag (invoice spoofing & business email compromise risk).",
+      complianceImpact:
+        "Common third-party compliance flag (invoice spoofing & business email compromise risk).",
       evidence: "No TXT record starting with v=spf1",
     };
   }
@@ -145,7 +145,7 @@ function analyzeSpf(txtRecords: string[]): DomainCheckItem {
       headline: "Multiple SPF records conflict",
       plainEnglish:
         "More than one SPF record is published. Mail servers treat multiple SPF records as a configuration error, which causes legitimate emails to land in spam.",
-      insuranceImpact: "Automated carrier scans often flag broken SPF syntax.",
+      complianceImpact: "Automated security and compliance scans often flag broken SPF syntax.",
       evidence: spfRecords.join(" | "),
     };
   }
@@ -160,7 +160,7 @@ function analyzeSpf(txtRecords: string[]): DomainCheckItem {
       headline: "SPF policy is overly permissive",
       plainEnglish:
         "An SPF record exists, but its ending rule (+all, ?all, or missing -all/~all) does not clearly tell receiving mail servers to reject unauthorized senders.",
-      insuranceImpact: "Carriers look for strict ~all or -all enforcement.",
+      complianceImpact: "Third-party compliance reviews look for strict ~all or -all enforcement.",
       evidence: spf,
     };
   }
@@ -174,7 +174,7 @@ function analyzeSpf(txtRecords: string[]): DomainCheckItem {
     headline: `SPF active (${strictMode})`,
     plainEnglish:
       "Receiving mail servers can verify which mail systems are allowed to send on behalf of your domain.",
-    insuranceImpact: "Meets standard email sender authorization checks.",
+    complianceImpact: "Meets standard email sender authorization checks.",
     evidence: spf,
   };
 }
@@ -191,8 +191,8 @@ function analyzeDmarc(dmarcRecords: string[]): DomainCheckItem {
       headline: "No DMARC policy published",
       plainEnglish:
         "There is no DMARC rule telling Gmail, Outlook, or your vendors what to do if someone impersonates your domain.",
-      insuranceImpact:
-        "Increasingly required on cyber liability applications and renewals.",
+      complianceImpact:
+        "Increasingly required by third-party compliance standards and vendor security reviews.",
       evidence: "No TXT record found at _dmarc subdomain",
     };
   }
@@ -212,7 +212,7 @@ function analyzeDmarc(dmarcRecords: string[]): DomainCheckItem {
         policy === "reject"
           ? "Unauthorized lookalike emails claiming to be your domain are blocked before reaching inboxes."
           : "Suspicious emails failing verification are sent to spam/quarantine instead of normal inboxes.",
-      insuranceImpact: "Passes automated cyber underwriting DMARC checks.",
+      complianceImpact: "Passes automated DMARC compliance checks.",
       evidence: dmarc,
     };
   }
@@ -225,8 +225,8 @@ function analyzeDmarc(dmarcRecords: string[]): DomainCheckItem {
     headline: `DMARC is monitor-only (p=${policy})`,
     plainEnglish:
       "DMARC is present, but set to monitor-only (p=none). Fake emails using your domain are still delivered normally until moved to quarantine or reject.",
-    insuranceImpact:
-      "Many carriers ask for p=quarantine or p=reject enforcement.",
+    complianceImpact:
+      "Many third-party compliance frameworks ask for p=quarantine or p=reject enforcement.",
     evidence: dmarc,
   };
 }
@@ -241,7 +241,7 @@ function detectMailProvider(mxRecords: string[]): DomainCheckItem {
       headline: "No MX mail records found",
       plainEnglish:
         "This domain does not currently advertise mail servers. If you use a different domain for staff email, test that domain too.",
-      insuranceImpact: "Check the domain your team actually logs into for email.",
+      complianceImpact: "Check the domain your team actually logs into for email.",
       evidence: "No MX records returned",
     };
   }
@@ -270,8 +270,8 @@ function detectMailProvider(mxRecords: string[]): DomainCheckItem {
       provider === "Microsoft 365" || provider === "Google Workspace"
         ? `Your domain routes email through ${provider}. Next step in an Init Checkup is verifying MFA on every account and automated cloud backups.`
         : `Email routes via ${provider}. During an Init Checkup we verify MFA coverage, legacy protocol lockouts, and mailbox backups.`,
-    insuranceImpact:
-      "Underwriters verify MFA and immutable backups specifically on your primary mail platform.",
+    complianceImpact:
+      "Compliance reviews verify MFA and immutable backups specifically on your primary mail platform.",
     evidence: mxRecords.slice(0, 3).join(" | "),
   };
 }
@@ -286,7 +286,7 @@ function detectDnsProvider(nsRecords: string[]): DomainCheckItem {
       headline: "Could not read nameservers",
       plainEnglish:
         "Nameserver records were unavailable. Confirm who holds your registrar login so you are never locked out of your own domain.",
-      insuranceImpact: "Domain hijacking risk if registrar access is orphaned.",
+      complianceImpact: "Domain hijacking risk if registrar access is orphaned.",
       evidence: "No NS records returned",
     };
   }
@@ -314,7 +314,7 @@ function detectDnsProvider(nsRecords: string[]): DomainCheckItem {
     plainEnglish: redundant
       ? `Your DNS runs on ${nsRecords.length} redundant nameservers at ${host}. Make sure the account login and 2FA belong to your business—not an old freelancer.`
       : `Only ${nsRecords.length} nameserver found at ${host}. Redundant nameservers prevent outage if one DNS node drops.`,
-    insuranceImpact:
+    complianceImpact:
       "Owning your registrar & DNS prevents website/email lockouts and unauthorized DNS edits.",
     evidence: nsRecords.slice(0, 4).join(" | "),
   };
@@ -373,8 +373,8 @@ async function analyzeHttps(domain: string): Promise<DomainCheckItem> {
       headline: "HTTPS unreachable or SSL invalid",
       plainEnglish:
         "Visitors trying to load your website over HTTPS may see a security warning or connection failure.",
-      insuranceImpact:
-        "External vulnerability scans used by carriers routinely flag expired or broken SSL.",
+      complianceImpact:
+        "External vulnerability scans used in compliance audits routinely flag expired or broken SSL.",
       evidence: httpsError || "HTTPS request timed out or failed TLS handshake",
     };
   }
@@ -388,7 +388,7 @@ async function analyzeHttps(domain: string): Promise<DomainCheckItem> {
       headline: `SSL valid, but site returned HTTP ${httpsStatus}`,
       plainEnglish:
         "Your SSL certificate connected, though the web server returned an error page. Worth checking uptime and hosting health.",
-      insuranceImpact: "Broken or unmaintained web stacks increase exposure risk.",
+      complianceImpact: "Broken or unmaintained web stacks increase exposure risk.",
       evidence: `GET ${finalUrl} → HTTP ${httpsStatus}`,
     };
   }
@@ -403,7 +403,7 @@ async function analyzeHttps(domain: string): Promise<DomainCheckItem> {
       headline: `HTTPS works (HTTP ${httpsStatus}), missing HSTS/redirect check`,
       plainEnglish:
         "Your website supports HTTPS, though plain HTTP requests may not automatically force visitors onto the encrypted version.",
-      insuranceImpact: "Adding automatic HTTPS redirect + HSTS is a 5-minute hardening win.",
+      complianceImpact: "Adding automatic HTTPS redirect + HSTS is a 5-minute hardening win.",
       evidence: `HTTPS ${httpsStatus} · HSTS: ${hasHsts ? hstsHeader : "not set"}`,
     };
   }
@@ -416,7 +416,7 @@ async function analyzeHttps(domain: string): Promise<DomainCheckItem> {
     headline: `Valid HTTPS (HTTP ${httpsStatus})${hasHsts ? " + HSTS" : ""}`,
     plainEnglish:
       "Your website loads cleanly over an encrypted connection with no browser security warnings.",
-    insuranceImpact: "Passes external SSL/TLS hygiene scans.",
+    complianceImpact: "Passes external SSL/TLS hygiene scans.",
     evidence: `Final URL: ${finalUrl} · HTTP→HTTPS: ${httpRedirectsToHttps ? "yes" : "n/a"} · HSTS: ${hasHsts ? "enabled" : "not set"}`,
   };
 }
@@ -460,7 +460,7 @@ export async function runDomainTrustCheck(rawDomain: string): Promise<DomainTrus
 
   let readinessLabel: DomainTrustReport["readinessLabel"] = "High Spoofing / Audit Risk";
   let summary =
-    "One or more public email/web controls are missing. Fixing these usually takes under an hour and removes common underwriting red flags.";
+    "One or more public email/web controls are missing. Fixing these usually takes under an hour and removes common compliance red flags.";
 
   if (score >= 85) {
     readinessLabel = "Strong Baseline";
@@ -469,7 +469,7 @@ export async function runDomainTrustCheck(rawDomain: string): Promise<DomainTrus
   } else if (score >= 55) {
     readinessLabel = "Needs Quick Fixes";
     summary =
-      "Core pieces are in place, with a few quick gaps that automated insurance scans or phishing filters commonly flag.";
+      "Core pieces are in place, with a few quick gaps that automated security scans or phishing filters commonly flag.";
   }
 
   return {

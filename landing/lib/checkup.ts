@@ -435,7 +435,7 @@ export async function runDomainCheckup(domain: string): Promise<CheckupReport> {
       label: "DMARC Enforcement",
       status: "fail",
       summary:
-        "No DMARC record found. Cyber insurers and major mail providers now expect DMARC.",
+        "No DMARC record found. Third-party compliance standards and major mail providers now expect DMARC.",
       recommendation:
         "Add a _dmarc TXT record starting with p=none and a rua= address to monitor mail, then move to p=quarantine or p=reject.",
     });

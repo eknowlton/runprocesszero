@@ -39,8 +39,8 @@ const FAQS = [
     a: "No. You can book a standalone Init Checkup or a fixed-scope cleanup project (MFA rollout, firewall/Wi-Fi cleanup, website rescue) at hourly or project rates with zero pressure to join a monthly plan.",
   },
   {
-    q: "Can you work with our commercial insurance agent on cyber renewal?",
-    a: "Yes. We partner cleanly with local brokers to put MFA, EDR/MDR, immutable backups, and SPF/DMARC in place and fill out the technical sections of carrier questionnaires—without acting as an insurance broker.",
+    q: "Can you help with third-party compliance questionnaires and security audits?",
+    a: "Yes. Through proc0/sec, we put MFA, EDR/MDR, immutable backups, patching, and SPF/DMARC in place and help complete the technical portions of third-party compliance reviews and vendor security questionnaires.",
   },
 ];
 

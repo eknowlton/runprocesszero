@@ -46,9 +46,6 @@ export function SiteHeader({
             <Link href="/#pricing" className="hover:text-accent-text transition-colors">
               Pricing
             </Link>
-            <Link href="/brokers" className="hover:text-accent-text transition-colors">
-              For Brokers
-            </Link>
             <Link href="/#contact" className="hover:text-accent-text transition-colors">
               Contact
             </Link>

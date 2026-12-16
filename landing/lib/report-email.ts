@@ -56,7 +56,7 @@ export function buildExecutiveEmailContent(
     `Process Zero (${SITE_DOMAIN}) is a solo-operated Managed IT, cybersecurity readiness, and web operations partner serving small and mid-sized businesses (5-50 seats) along the I-81 corridor in Central & Northern New York (Syracuse, Oswego, Pulaski, Watertown, and Fort Drum).`,
     "",
     "We handle three core layers under one roof so small businesses don't get stuck between slow break-fix shops, 1-800 ticket queues, and vanished web freelancers:",
-    "- proc0/sec: Email anti-spoofing (SPF/DKIM/DMARC), MFA, EDR/MDR, immutable backups & cyber insurance readiness",
+    "- proc0/sec: Email anti-spoofing (SPF/DKIM/DMARC), MFA, EDR/MDR, immutable backups & third-party compliance readiness",
     "- proc0/net: Office Wi-Fi, firewalls, workstations, printers & on-site hardware support",
     "- proc0/sys: Managed company websites, SSL, domain/DNS ownership cleanup & light automation",
     "",

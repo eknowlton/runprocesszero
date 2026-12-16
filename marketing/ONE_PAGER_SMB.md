@@ -18,7 +18,7 @@ Most small and mid-sized businesses (5–50 seats) end up juggling three disconn
 
 ### Three Core Pillars Spawned from One Root
 
-- **`proc0/sec` — Security & Cyber Insurance Readiness:** Endpoint protection (EDR/MDR), MFA enforcement, immutable cloud backups, security audits, and completing the technical portions of your annual cyber insurance questionnaires.
+- **`proc0/sec` — Security & Compliance Readiness:** Endpoint protection (EDR/MDR), MFA enforcement, immutable cloud backups, security audits, and completing the technical portions of third-party compliance questionnaires.
 - **`proc0/net` — Office Networking & On-Site Hardware:** Business Wi-Fi, segmented networks, firewalls, switches, workstations, Microsoft 365, and on-site help with printers and office gear.
 - **`proc0/sys` — Websites, Cloud & Software Services:** Fast managed hosting, SSL, daily backups, domain/DNS ownership cleanup, routine website edits, and practical internal automation.
 
@@ -29,8 +29,8 @@ Most small and mid-sized businesses (5–50 seats) end up juggling three disconn
 | Plan | Best For | Rate | What's Included |
 | :--- | :--- | :--- | :--- |
 | **Init Checkup** *(Entry)* | Any office wanting a clear baseline before committing | **Free – \$150 flat** *(credited to Month 1)* | Plain-English review of M365 security, backups, firewall/Wi-Fi, and website/DNS with prioritized quick wins |
-| **Essentials** | Small offices wanting every daily IT & security essential (short of web or on-site retainers) | **\$95 / user / mo** | Remote helpdesk (PCs, M365, printers), automated patching, managed EDR antivirus, MFA & email security (SPF/DKIM/DMARC), automated M365/Google Workspace cloud backups, firewall/Wi-Fi monitoring, and cyber insurance readiness basics |
-| **All-Inclusive** | Growing SMBs wanting IT + on-site + web covered | **\$135 / user / mo** | Everything in Essentials + priority on-site support (PCs, printers, networking), 24/7 MDR, off-site server backups, full cyber insurance underwriting assistance, and website hosting & monthly edits |
+| **Essentials** | Small offices wanting every daily IT & security essential (short of web or on-site retainers) | **\$95 / user / mo** | Remote helpdesk (PCs, M365, printers), automated patching, managed EDR antivirus, MFA & email security (SPF/DKIM/DMARC), automated M365/Google Workspace cloud backups, firewall/Wi-Fi monitoring, and compliance readiness basics |
+| **All-Inclusive** | Growing SMBs wanting IT + on-site + web covered | **\$135 / user / mo** | Everything in Essentials + priority on-site support (PCs, printers, networking), 24/7 MDR, off-site server backups, third-party compliance readiness & questionnaire support, and website hosting & monthly edits |
 | **Web / Sys Retainer** | Standalone website & cloud care | **\$125 – \$275 / mo** | Managed hosting, SSL, daily backups, uptime monitoring, and 1–2 hours of monthly site/automation updates (new builds from \$1,800+) |
 
 *Minimum monthly retainer: \$350/month. Physical replacement parts, toner, and new hardware are billed separately. Non-contract hourly rate: \$95/hr (North Country) / \$125/hr (Syracuse Metro).*

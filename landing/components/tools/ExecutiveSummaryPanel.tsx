@@ -430,8 +430,8 @@ export function ExecutiveSummaryPanel({
               Send the Executive Summary to an email address.
             </h3>
             <p className="mt-1.5 text-sm text-ink-secondary">
-              Send a clean copy to yourself, your office manager, or your
-              insurance agent. The email includes the full plain-English summary
+              Send a clean copy to yourself, your office manager, or a
+              compliance reviewer. The email includes the full plain-English summary
               plus an overview of Process Zero (
               <code className="font-mono text-accent-text">{SITE_DOMAIN}</code>
               ) and direct contact details.
