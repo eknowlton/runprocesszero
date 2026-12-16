@@ -107,7 +107,7 @@ python3 tools/proc0_audit.py --domain yourcompany.com --lan --markdown office-re
 - **Python 3.9+** (optional, for running `tools/proc0_audit.py`)
 
 ### Domain Configuration
-The active domain is centralized in [landing/lib/site-config.ts](landing/lib/site-config.ts) (currently set to **`runprocesszero.01a.in`**, with `NEXT_PUBLIC_SITE_DOMAIN` also set in [landing/wrangler.jsonc](landing/wrangler.jsonc)). When migrating to `runprocesszero.com` in the future, update `DEFAULT_SITE_DOMAIN` in `landing/lib/site-config.ts` (and `wrangler.jsonc`).
+The active domain is centralized in [landing/lib/site-config.ts](landing/lib/site-config.ts) (currently set to **`runprocesszero.com`**, with `NEXT_PUBLIC_SITE_DOMAIN` also set in [landing/wrangler.jsonc](landing/wrangler.jsonc)). Update `DEFAULT_SITE_DOMAIN` in `landing/lib/site-config.ts` (and `wrangler.jsonc`) to change it.
 
 ### Commands (run inside `landing/` or with `--prefix landing`)
 
@@ -153,7 +153,7 @@ npx wrangler secret put RESEND_API_KEY --name runprocesszero-landing
 
 Optional Wrangler variables in [landing/wrangler.jsonc](landing/wrangler.jsonc):
 - `CONTACT_TO_EMAIL` — Destination inbox for Init Checkup form submissions
-- `CONTACT_FROM_EMAIL` — Verified sender address in Resend (e.g., `Process Zero <noreply@runprocesszero.01a.in>`)
+- `CONTACT_FROM_EMAIL` — Verified sender address in Resend (e.g., `Process Zero <noreply@runprocesszero.com>`)
 - `CONTACT_WEBHOOK_URL` — Optional webhook endpoint (set as a Worker secret if it contains a bearer/secret token)
 
 ---

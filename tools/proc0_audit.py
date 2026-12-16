@@ -35,7 +35,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 
-SITE_DOMAIN = os.environ.get("PROC0_DOMAIN", "runprocesszero.01a.in").strip() or "runprocesszero.01a.in"
+SITE_DOMAIN = os.environ.get("PROC0_DOMAIN", "runprocesszero.com").strip() or "runprocesszero.com"
 USER_AGENT = f"proc0-audit-cli/1.0 (+https://{SITE_DOMAIN})"
 COMMON_DKIM_SELECTORS = ["selector1", "selector2", "google", "default", "k1", "s1", "dkim"]
 REMOTE_ACCESS_SUBS = ["vpn", "remote", "rdp", "citrix", "ftp"]

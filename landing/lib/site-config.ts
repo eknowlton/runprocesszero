@@ -1,9 +1,8 @@
 /**
  * Central site domain & contact configuration for Process Zero (proc0).
- * Update DEFAULT_SITE_DOMAIN (or set NEXT_PUBLIC_SITE_DOMAIN) when switching
- * to runprocesszero.com in the future.
+ * Update DEFAULT_SITE_DOMAIN (or set NEXT_PUBLIC_SITE_DOMAIN) to override.
  */
-const DEFAULT_SITE_DOMAIN = "runprocesszero.01a.in";
+const DEFAULT_SITE_DOMAIN = "runprocesszero.com";
 
 export const SITE_DOMAIN = (
   process.env.NEXT_PUBLIC_SITE_DOMAIN ||
