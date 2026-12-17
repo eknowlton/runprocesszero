@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   title: "Process Zero (proc0) — Local IT, Security & Web Support | I-81 NY",
   description:
     "Good tech starts from the ground up. Great tech starts at zero. Solo-operated managed IT, third-party compliance readiness, networking, and website support along the I-81 corridor.",
+  alternates: {
+    types: {
+      "application/rss+xml": `${SITE_URL}/blog/rss.xml`,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

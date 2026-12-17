@@ -1,3 +1,5 @@
+import { PidZeroMark } from "@/components/PidZeroMark";
+
 const PLEDGES = [
   {
     code: "01 / OWNERSHIP",
@@ -70,9 +72,12 @@ export function TrustPledgeSection() {
           </div>
 
           <div className="lg:col-span-4 border border-hair bg-surface p-5">
-            <p className="font-mono text-xs uppercase tracking-wider text-mute">
-              Operating Commitments
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-mono text-xs uppercase tracking-wider text-mute">
+                Operating Commitments
+              </p>
+              <PidZeroMark size="xs" />
+            </div>
             <dl className="mt-3 space-y-2.5 text-sm">
               <div className="flex justify-between gap-3 border-b border-hair pb-2">
                 <dt className="font-mono text-xs text-mute">CONTRACT TERM</dt>

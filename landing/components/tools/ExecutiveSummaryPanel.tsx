@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ExecutiveSummaryReport } from "@/lib/security-tools";
 import {
   CopyTextButton,
@@ -44,9 +44,13 @@ export function ExecutiveSummaryPanel({
   onDomainSubmit?: (domain: string) => void;
 }) {
   const [domain, setDomain] = useState("");
+  const [activeDomain, setActiveDomain] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<ExecutiveSummaryReport | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const scrollOnFetchRef = useRef(false);
+  const scrollOnResultRef = useRef(false);
 
   // Email report state
   const [toEmail, setToEmail] = useState("");
@@ -60,6 +64,18 @@ export function ExecutiveSummaryPanel({
     text?: string;
   } | null>(null);
 
+  useEffect(() => {
+    if (loading && scrollOnFetchRef.current) {
+      scrollOnFetchRef.current = false;
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (!loading && report && scrollOnResultRef.current) {
+      scrollOnResultRef.current = false;
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [loading, report]);
+
   async function runSummary(target: string) {
     const clean = target.trim();
     if (!clean) {
@@ -68,6 +84,9 @@ export function ExecutiveSummaryPanel({
     }
 
     onDomainSubmit?.(clean);
+    scrollOnFetchRef.current = true;
+    scrollOnResultRef.current = true;
+    setActiveDomain(clean);
     setLoading(true);
     setError("");
     setEmailNotice(null);
@@ -81,6 +100,7 @@ export function ExecutiveSummaryPanel({
         error?: string;
       };
       if (!res.ok) {
+        scrollOnResultRef.current = false;
         setReport(null);
         setError(data.error || "Could not run executive summary.");
         return;
@@ -92,6 +112,7 @@ export function ExecutiveSummaryPanel({
         verdict: data.verdictLabel,
       });
     } catch {
+      scrollOnResultRef.current = false;
       setError("Network error running executive summary. Please try again.");
     } finally {
       setLoading(false);
@@ -254,10 +275,31 @@ export function ExecutiveSummaryPanel({
         )}
       </div>
 
-      {/* Results */}
-      {report && (
-        <div className="space-y-6">
-          {/* Plain-English Verdict */}
+      {/* Results & Fetching Status */}
+      {(loading || report) && (
+        <div ref={resultsRef} className="scroll-mt-24 space-y-6">
+          {loading && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="border border-accent/40 bg-surface p-6 sm:p-8"
+            >
+              <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
+                Running Public Checks...
+              </p>
+              <p className="mt-2 font-display text-lg font-bold text-ink">
+                Inspecting domain ownership, email spoofing protection, and website SSL for{" "}
+                <span className="font-mono text-accent-text">{activeDomain}</span>
+              </p>
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                Fetching live RDAP, DNS, and HTTPS records—results will appear here in a moment.
+              </p>
+            </div>
+          )}
+
+          {report && (
+            <div className="space-y-6">
+              {/* Plain-English Verdict */}
           <div className="border border-hair bg-surface p-6 sm:p-8">
             <div className="flex flex-col gap-4 border-b border-hair pb-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -564,6 +606,8 @@ export function ExecutiveSummaryPanel({
               </div>
             )}
           </div>
+            </div>
+          )}
         </div>
       )}
 

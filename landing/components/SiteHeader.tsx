@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
+import { PidZeroMark } from "@/components/PidZeroMark";
 
 export function SiteHeader({
   ctaHref = "/#contact",
@@ -13,8 +14,9 @@ export function SiteHeader({
       <div className="border-b border-hair bg-paper print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 font-mono text-xs text-mute sm:px-6">
           <span>I-81 CORRIDOR · SYRACUSE — WATERTOWN — FORT DRUM</span>
-          <span className="hidden sm:inline">
-            DIRECT ENGINEER: ETHAN KNOWLTON · NO CALL CENTERS
+          <span className="hidden items-center gap-2.5 sm:inline-flex">
+            <PidZeroMark size="xs" />
+            <span>· DIRECT ENGINEER: ETHAN KNOWLTON · NO CALL CENTERS</span>
           </span>
         </div>
       </div>
@@ -39,6 +41,9 @@ export function SiteHeader({
             </Link>
             <Link href="/checkup" className="hover:text-accent-text transition-colors">
               Checkup
+            </Link>
+            <Link href="/blog" className="hover:text-accent-text transition-colors">
+              Blog
             </Link>
             <Link href="/#pillars" className="hover:text-accent-text transition-colors">
               Pillars

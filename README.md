@@ -15,9 +15,10 @@ This repository holds the Next.js marketing site and free client security tools 
 ├── .github/workflows/       # GitHub Actions CI/CD to Cloudflare Workers (on push to master)
 ├── brand/                   # Brand & style guide + vectorized proc0 SVG marks
 ├── landing/                 # Next.js 16 (App Router) website, free web tools & Worker config
-│   ├── app/                 # Pages (/, /tools, /checkup) & API route handlers
-│   ├── components/          # UI sections, forms, and interactive security tool panels
-│   ├── lib/                 # Edge-safe DoH, RDAP, HTTPS/header inspection & SSRF guards
+│   ├── app/                 # Pages (/, /tools, /checkup, /blog) & API route handlers
+│   ├── components/          # UI sections, forms, blog UI, and interactive tool panels
+│   ├── content/blog/        # Markdown blog posts with YAML frontmatter
+│   ├── lib/                 # Edge-safe DoH, RDAP, HTTPS/header inspection, blog & analytics helpers
 │   ├── public/tools/        # Downloadable copy of proc0_audit.py served at /tools/proc0_audit.py
 │   ├── open-next.config.ts  # OpenNext Cloudflare adapter configuration
 │   └── wrangler.jsonc       # Cloudflare Worker configuration (runprocesszero-landing)
@@ -41,6 +42,8 @@ Built with **Next.js 16.4.6** (App Router + Turbopack), **React 19**, and **Tail
   - Trust Pledge, straight-answer FAQ, transparent flat-rate pricing, 10-point interactive readiness checklist, and Init Checkup contact form (`#contact`)
 - **`/tools`** ([landing/app/tools/page.tsx](landing/app/tools/page.tsx)) — **Free Business Tools Hub** (defaults to the **Executive Summary** tool, with deep links via `?tool=summary|domain|email|web|marketing|phishing|passphrase|office`)
 - **`/checkup`** ([landing/app/checkup/page.tsx](landing/app/checkup/page.tsx)) — **Combined Readiness Checkup** (full domain/email/web report + JSON/Markdown/PDF export + `proc0_audit.py` download + 10-point internal scorecard)
+- **`/blog` & `/blog/[slug]`** ([landing/app/blog/page.tsx](landing/app/blog/page.tsx), [landing/app/blog/[slug]/page.tsx](landing/app/blog/[slug]/page.tsx)) — **Markdown Blog (`proc0/log`)** managed from `.md` files in `landing/content/blog/`, featuring pillar/tag/search filtering, table of contents, JSON-LD `Article` metadata, related posts, free-tool CTAs, and an RSS 2.0 feed at `/blog/rss.xml`.
+  - Add a new post by creating `landing/content/blog/<slug>.md` with YAML frontmatter (`title`, `description`, `date`, `pillar`, `tags`, optional `updated`, `featured`, `draft`, `relatedTool`, `relatedToolLabel`).
 
 ### API Endpoints (Cloudflare Workers Compatible)
 All server-side checks use Web-standard `fetch`, DNS-over-HTTPS (Cloudflare DoH with Google DoH fallback), and strict SSRF protections blocking private/loopback/reserved IP ranges:

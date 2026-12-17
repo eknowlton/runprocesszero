@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PidZeroMark } from "@/components/PidZeroMark";
 import { SITE_DOMAIN } from "@/lib/site-config";
 
 export function SiteFooter() {
@@ -10,6 +11,7 @@ export function SiteFooter() {
             <span className="font-mono font-semibold text-ink">
               proc<span className="text-accent">0</span>
             </span>
+            <PidZeroMark size="xs" framed />
             <span className="font-mono text-xs text-mute">
               Process Zero · Ethan Knowlton · {SITE_DOMAIN}
             </span>
@@ -25,6 +27,18 @@ export function SiteFooter() {
             >
               Full Checkup
             </Link>
+            <Link
+              href="/blog"
+              className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent"
+            >
+              Blog
+            </Link>
+            <a
+              href="/blog/rss.xml"
+              className="font-mono text-xs text-mute underline decoration-hair underline-offset-4 hover:text-accent-text hover:decoration-accent"
+            >
+              RSS
+            </a>
           </div>
           <p className="font-mono text-xs text-mute">
             Month-to-month · Client-owned domains &amp; accounts · I-81 Corridor, NY

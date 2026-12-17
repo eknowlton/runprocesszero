@@ -2,11 +2,13 @@ import Link from "next/link";
 import { CheckupProvider } from "@/components/CheckupContext";
 import { ContactForm } from "@/components/ContactForm";
 import { DomainTrustChecker } from "@/components/DomainTrustChecker";
+import { PidZeroMark } from "@/components/PidZeroMark";
 import { ProcessTreeDiagram } from "@/components/ProcessTreeDiagram";
 import { ReadinessChecklist } from "@/components/ReadinessChecklist";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TrustPledgeSection } from "@/components/TrustPledgeSection";
+import { formatBlogDate, getAllPostMetas } from "@/lib/blog";
 import { CONTACT_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 
 const PILLARS = [
@@ -167,6 +169,72 @@ const FREE_TOOLS = [
   },
 ];
 
+export const dynamic = "force-static";
+
+function LatestGuidesSection() {
+  const posts = getAllPostMetas().slice(0, 3);
+  if (posts.length === 0) return null;
+
+  return (
+    <section id="blog" className="border-b border-hair">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-accent-text">
+              Field Notes // proc0/log
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Plain-English guides for small-business IT &amp; security.
+            </h2>
+          </div>
+          <Link
+            href="/blog"
+            className="font-mono text-xs text-accent-text underline decoration-hair underline-offset-4 hover:decoration-accent shrink-0"
+          >
+            Read all articles →
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {posts.map((post) => (
+            <article
+              key={post.slug}
+              className="flex flex-col justify-between border border-hair bg-surface p-6 transition-colors hover:border-accent/60"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-mute">
+                  <span className="text-accent-text">{post.pillar}</span>
+                  <span>·</span>
+                  <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+                  <span>·</span>
+                  <span>{post.readingTimeMinutes} min</span>
+                </div>
+                <h3 className="mt-3 font-display text-lg font-bold text-ink">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="hover:text-accent-text transition-colors"
+                  >
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  {post.description}
+                </p>
+              </div>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="mt-5 inline-block font-mono text-xs font-semibold text-accent-text hover:underline"
+              >
+                Read guide →
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <CheckupProvider>
@@ -221,9 +289,10 @@ export default function Home() {
                       <p className="font-mono text-5xl font-semibold tracking-tight text-accent-text sm:text-6xl">
                         proc0
                       </p>
-                      <p className="mt-1 font-mono text-xs text-mute">
-                        pid:0 · Ethan Knowlton // Principal Engineer
-                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-mute">
+                        <PidZeroMark size="xs" framed />
+                        <span>· Ethan Knowlton // Principal Engineer</span>
+                      </div>
                     </div>
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs text-success-text">
                       <span className="h-2 w-2 bg-success" />
@@ -617,6 +686,9 @@ export default function Home() {
               <ReadinessChecklist />
             </div>
           </section>
+
+          {/* Recent Blog Guides */}
+          <LatestGuidesSection />
 
           {/* Contact / Init Checkup */}
           <section id="contact">

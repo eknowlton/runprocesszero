@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 40" width="148" height="40" fill="none">
+  <title>pid:0 — Process Zero Alt Mark (Dark)</title>
+  <rect width="148" height="40" fill="#0B0F17" />
+  <rect x="14" y="16" width="8" height="8" fill="#10B981" />
+  <text x="30" y="29" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="600" letter-spacing="-0.02em">pid<tspan fill="#94A3B8">:</tspan><tspan fill="#00E5FF">0</tspan></text>
+</svg>
