@@ -5,6 +5,7 @@ import {
   useCheckupContext,
   type InquiryTopic,
 } from "@/components/CheckupContext";
+import { trackEvent } from "@/lib/analytics";
 
 const TOPICS: InquiryTopic[] = [
   "Init Checkup (IT + Security + Web)",
@@ -94,15 +95,30 @@ export function ContactForm({
         error?: string;
       };
       if (!data.requestValid) {
+        trackEvent("contact_form_error", { reason: "validation_or_server" });
         setError(data.error || "Unable to prepare your request. Please email eknowlton@gmail.com directly.");
         return;
       }
+      trackEvent("generate_lead", {
+        topic: activeTopic,
+        area,
+        seats,
+        delivery_status: data.delivered ? "delivered" : "fallback",
+        has_diagnostics: Boolean(attachedDiagnostics),
+      });
       setResult({
         delivered: Boolean(data.delivered),
         deliveryError: data.deliveryError,
         plainSummary: summary,
       });
     } catch {
+      trackEvent("generate_lead", {
+        topic: activeTopic,
+        area,
+        seats,
+        delivery_status: "network_fallback",
+        has_diagnostics: Boolean(attachedDiagnostics),
+      });
       // Fall back cleanly to prepared mailto brief if network drops.
       setResult({
         delivered: false,
@@ -156,13 +172,25 @@ export function ContactForm({
         <div className="mt-5 flex flex-wrap gap-3">
           <a
             href={`mailto:eknowlton@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`}
+            onClick={() =>
+              trackEvent("contact_fallback_action", {
+                action: "mailto",
+                delivered: result.delivered,
+              })
+            }
             className="inline-flex items-center justify-center bg-accent px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text"
           >
             {result.delivered ? "Send Additional Note via Email" : "Open in Email App"}
           </a>
           <button
             type="button"
-            onClick={() => void handleCopy(result.plainSummary)}
+            onClick={() => {
+              trackEvent("contact_fallback_action", {
+                action: "copy_brief",
+                delivered: result.delivered,
+              });
+              void handleCopy(result.plainSummary);
+            }}
             className="inline-flex items-center justify-center border border-hair bg-paper px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-mute cursor-pointer"
           >
             {copied ? "Copied Brief ✓" : "Copy Brief"}

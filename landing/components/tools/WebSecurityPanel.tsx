@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { WebVerifyReport } from "@/lib/security-tools";
 import { FindingList } from "@/components/tools/ToolUiPrimitives";
+import { trackToolRun } from "@/lib/analytics";
 import { SITE_DOMAIN } from "@/lib/site-config";
 
 export function WebSecurityPanel() {
@@ -32,6 +33,10 @@ export function WebSecurityPanel() {
         return;
       }
       setReport(data);
+      trackToolRun("web_security", {
+        isSample: clean.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+        grade: data.headerGrade,
+      });
     } catch {
       setError("Network error inspecting website SSL and headers.");
     } finally {

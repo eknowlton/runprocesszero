@@ -14,6 +14,7 @@ import { MarketingAuditPanel } from "@/components/tools/MarketingAuditPanel";
 import { PassphraseToolPanel } from "@/components/tools/PassphraseToolPanel";
 import { PhishingHeaderPanel } from "@/components/tools/PhishingHeaderPanel";
 import { WebSecurityPanel } from "@/components/tools/WebSecurityPanel";
+import { trackEvent } from "@/lib/analytics";
 
 export type ToolKey = "summary" | SwitchableToolKey;
 
@@ -87,6 +88,7 @@ export function ToolsHubClient() {
   const active: ToolKey = isToolKey(param) ? param : "summary";
 
   function selectTool(next: ToolKey) {
+    trackEvent("tool_select", { tool_name: next, source: "tools_hub" });
     if (next === "summary") {
       router.replace("/tools", { scroll: false });
     } else {
@@ -196,6 +198,12 @@ export function ToolsHubClient() {
                 <a
                   href="/tools/proc0_audit.py"
                   download="proc0_audit.py"
+                  onClick={() =>
+                    trackEvent("file_download", {
+                      file_name: "proc0_audit.py",
+                      source: "tools_office",
+                    })
+                  }
                   className="bg-accent px-4 py-2.5 text-sm font-semibold text-paper hover:bg-accent-text"
                 >
                   Download proc0_audit.py

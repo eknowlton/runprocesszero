@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CheckStatus, DomainTrustReport } from "@/lib/domain-check";
 import { useCheckupContext } from "@/components/CheckupContext";
+import { trackEvent, trackReportExport, trackToolRun } from "@/lib/analytics";
 import { SITE_DOMAIN } from "@/lib/site-config";
 
 const STATUS_BADGE: Record<
@@ -65,6 +66,11 @@ export function DomainTrustChecker({
         return;
       }
       setReport(data);
+      trackToolRun("domain_trust_check", {
+        isSample: trimmed.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+        score: data.score,
+        verdict: data.readinessLabel,
+      });
     } catch {
       setError("Network error running live domain check. Please try again.");
     } finally {
@@ -223,7 +229,13 @@ export function DomainTrustChecker({
               {checkupCtx && (
                 <button
                   type="button"
-                  onClick={() => checkupCtx.attachDomainReport(report)}
+                  onClick={() => {
+                    trackEvent("attach_diagnostics", {
+                      source: "domain_trust_check",
+                      score: report.score,
+                    });
+                    checkupCtx.attachDomainReport(report);
+                  }}
                   className="inline-flex items-center justify-center bg-accent px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent-text cursor-pointer"
                 >
                   Send These Findings to Init Checkup →
@@ -231,7 +243,10 @@ export function DomainTrustChecker({
               )}
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={() => {
+                  trackReportExport("domain_trust_check", "print_pdf");
+                  window.print();
+                }}
                 className="inline-flex items-center justify-center border border-hair bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-mute cursor-pointer"
               >
                 Print / Save PDF

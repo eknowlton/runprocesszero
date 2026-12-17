@@ -151,6 +151,7 @@ npx wrangler secret put RESEND_API_KEY --name runprocesszero-landing
 ```
 
 Optional Wrangler variables in [landing/wrangler.jsonc](landing/wrangler.jsonc):
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics 4 measurement ID (currently `G-55WRF7RPTL`)
 - `CONTACT_TO_EMAIL` — Destination inbox for Init Checkup form submissions
 - `CONTACT_FROM_EMAIL` — Verified sender address in Resend (e.g., `Process Zero <noreply@runprocesszero.com>`)
 - `CONTACT_WEBHOOK_URL` — Optional webhook endpoint (set as a Worker secret if it contains a bearer/secret token)

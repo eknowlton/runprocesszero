@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { EmailVerifyReport } from "@/lib/security-tools";
 import { CopyTextButton, FindingList } from "@/components/tools/ToolUiPrimitives";
+import { trackEvent, trackToolRun } from "@/lib/analytics";
 import { SITE_DOMAIN } from "@/lib/site-config";
 
 const EXTRA_SENDERS = [
@@ -52,6 +53,9 @@ export function EmailSecurityPanel() {
         return;
       }
       setReport(data);
+      trackToolRun("email_security", {
+        isSample: clean.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+      });
       setBuilderDomain(data.domain);
       setRuaEmail(`dmarc@${data.domain}`);
     } catch {
@@ -339,7 +343,13 @@ export function EmailSecurityPanel() {
                 <span className="font-mono text-xs text-accent-text">
                   TXT Record 1 · Host: @ (root domain)
                 </span>
-                <CopyTextButton text={generatedSpf} label="Copy SPF" />
+                <CopyTextButton
+                  text={generatedSpf}
+                  label="Copy SPF"
+                  onCopy={() =>
+                    trackEvent("dns_record_copied", { record_type: "spf" })
+                  }
+                />
               </div>
               <pre className="mt-2.5 overflow-x-auto font-mono text-xs text-ink">
                 {generatedSpf}
@@ -351,7 +361,13 @@ export function EmailSecurityPanel() {
                 <span className="font-mono text-xs text-accent-text">
                   TXT Record 2 · Host: _dmarc
                 </span>
-                <CopyTextButton text={generatedDmarc} label="Copy DMARC" />
+                <CopyTextButton
+                  text={generatedDmarc}
+                  label="Copy DMARC"
+                  onCopy={() =>
+                    trackEvent("dns_record_copied", { record_type: "dmarc" })
+                  }
+                />
               </div>
               <pre className="mt-2.5 overflow-x-auto font-mono text-xs text-ink">
                 {generatedDmarc}

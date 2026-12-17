@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { MarketingAuditReport } from "@/lib/marketing-audit";
 import { SITE_DOMAIN } from "@/lib/site-config";
+import { trackToolRun } from "@/lib/analytics";
 import { FindingList } from "@/components/tools/ToolUiPrimitives";
 
 export function MarketingAuditPanel() {
@@ -36,6 +37,10 @@ export function MarketingAuditPanel() {
         return;
       }
       setReport(data);
+      trackToolRun("marketing_audit", {
+        isSample: clean.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+        score: data.seoScore,
+      });
     } catch {
       setError("Network error while checking website marketing signals.");
     } finally {

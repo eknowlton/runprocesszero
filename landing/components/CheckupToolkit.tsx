@@ -10,6 +10,7 @@ import {
   type SwitchableToolKey,
 } from "@/components/tools/ExecutiveSummaryPanel";
 import { ToolkitSectionHeading } from "@/components/tools/ToolUiPrimitives";
+import { trackEvent, trackReportExport, trackToolRun } from "@/lib/analytics";
 import { CONTACT_EMAIL, SITE_DOMAIN } from "@/lib/site-config";
 
 type ActiveTab = "web" | "lan-cli" | "internal";
@@ -75,6 +76,10 @@ export function CheckupToolkit() {
         return;
       }
       setReport(data);
+      trackToolRun("deep_checkup", {
+        isSample: clean.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+        score: data.score,
+      });
     } catch {
       setError("Network error running deep checkup. Please try again.");
     } finally {
@@ -110,6 +115,7 @@ export function CheckupToolkit() {
     try {
       await navigator.clipboard.writeText(buildPlainSummary(report));
       setCopied(true);
+      trackReportExport("deep_checkup", "copy");
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
@@ -118,6 +124,7 @@ export function CheckupToolkit() {
 
   function downloadJson() {
     if (!report) return;
+    trackReportExport("deep_checkup", "json");
     const blob = new Blob([JSON.stringify(report, null, 2)], {
       type: "application/json",
     });
@@ -164,7 +171,10 @@ export function CheckupToolkit() {
       <div className="grid gap-2 border border-hair bg-surface p-2 sm:grid-cols-3">
         <button
           type="button"
-          onClick={() => setTab("web")}
+          onClick={() => {
+            trackEvent("checkup_tab_switch", { tab: "web" });
+            setTab("web");
+          }}
           className={`px-4 py-3 text-left transition-colors cursor-pointer ${
             tab === "web"
               ? "bg-accent text-paper"
@@ -181,7 +191,10 @@ export function CheckupToolkit() {
 
         <button
           type="button"
-          onClick={() => setTab("lan-cli")}
+          onClick={() => {
+            trackEvent("checkup_tab_switch", { tab: "lan-cli" });
+            setTab("lan-cli");
+          }}
           className={`px-4 py-3 text-left transition-colors cursor-pointer ${
             tab === "lan-cli"
               ? "bg-accent text-paper"
@@ -198,7 +211,10 @@ export function CheckupToolkit() {
 
         <button
           type="button"
-          onClick={() => setTab("internal")}
+          onClick={() => {
+            trackEvent("checkup_tab_switch", { tab: "internal" });
+            setTab("internal");
+          }}
           className={`px-4 py-3 text-left transition-colors cursor-pointer ${
             tab === "internal"
               ? "bg-accent text-paper"
@@ -411,7 +427,10 @@ export function CheckupToolkit() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => window.print()}
+                    onClick={() => {
+                      trackReportExport("deep_checkup", "print_pdf");
+                      window.print();
+                    }}
                     className="border border-hair bg-paper px-4 py-2 text-sm font-medium text-ink hover:border-mute cursor-pointer"
                   >
                     Print / PDF
@@ -422,6 +441,12 @@ export function CheckupToolkit() {
                   href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                     `[proc0 Checkup] ${report.domain} (Score: ${report.score}/100)`
                   )}&body=${encodeURIComponent(buildPlainSummary(report))}`}
+                  onClick={() =>
+                    trackEvent("contact_fallback_action", {
+                      action: "mailto",
+                      source: "deep_checkup",
+                    })
+                  }
                   className="inline-flex items-center justify-center bg-accent px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-text"
                 >
                   Email Findings for Help →
@@ -454,6 +479,12 @@ export function CheckupToolkit() {
               <a
                 href="/tools/proc0_audit.py"
                 download="proc0_audit.py"
+                onClick={() =>
+                  trackEvent("file_download", {
+                    file_name: "proc0_audit.py",
+                    source: "checkup_lan_cli",
+                  })
+                }
                 className="inline-flex items-center justify-center bg-accent px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent-text shrink-0"
               >
                 Download proc0_audit.py

@@ -98,9 +98,11 @@ export function FindingList({ findings }: { findings: ToolFinding[] }) {
 export function CopyTextButton({
   text,
   label = "Copy",
+  onCopy,
 }: {
   text: string;
   label?: string;
+  onCopy?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -108,6 +110,7 @@ export function CopyTextButton({
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      onCopy?.();
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);

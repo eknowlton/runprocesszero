@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { DomainVerifyReport } from "@/lib/security-tools";
 import { FindingList } from "@/components/tools/ToolUiPrimitives";
+import { trackToolRun } from "@/lib/analytics";
 import { SITE_DOMAIN } from "@/lib/site-config";
 
 export function DomainVerifyPanel() {
@@ -32,6 +33,9 @@ export function DomainVerifyPanel() {
         return;
       }
       setReport(data);
+      trackToolRun("domain_verify", {
+        isSample: clean.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+      });
     } catch {
       setError("Network error while verifying domain.");
     } finally {

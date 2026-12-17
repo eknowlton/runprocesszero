@@ -6,6 +6,7 @@ import {
   CopyTextButton,
   ToolkitSectionHeading,
 } from "@/components/tools/ToolUiPrimitives";
+import { trackEvent, trackReportExport, trackToolRun } from "@/lib/analytics";
 import { CONTACT_EMAIL, SITE_DOMAIN, SITE_URL } from "@/lib/site-config";
 
 export type SwitchableToolKey =
@@ -85,6 +86,11 @@ export function ExecutiveSummaryPanel({
         return;
       }
       setReport(data);
+      trackToolRun("executive_summary", {
+        isSample: clean.toLowerCase() === SITE_DOMAIN.toLowerCase(),
+        score: data.overallScore,
+        verdict: data.verdictLabel,
+      });
     } catch {
       setError("Network error running executive summary. Please try again.");
     } finally {
@@ -145,6 +151,7 @@ export function ExecutiveSummaryPanel({
       };
 
       if (res.ok && data.delivered) {
+        trackEvent("email_report", { status: "sent" });
         setEmailNotice({
           kind: "sent",
           message: `Executive report emailed to ${toEmail.trim()} (includes summary, Process Zero overview & contact details).`,
@@ -153,6 +160,7 @@ export function ExecutiveSummaryPanel({
       }
 
       if (data.mode === "prepared" && data.subject && data.text) {
+        trackEvent("email_report", { status: "fallback" });
         setEmailNotice({
           kind: "fallback",
           message:
@@ -164,11 +172,13 @@ export function ExecutiveSummaryPanel({
         return;
       }
 
+      trackEvent("email_report", { status: "error" });
       setEmailNotice({
         kind: "error",
         message: data.error || "Could not send report email.",
       });
     } catch {
+      trackEvent("email_report", { status: "error" });
       setEmailNotice({
         kind: "error",
         message: "Network error sending report email. Please try again.",
@@ -401,10 +411,14 @@ export function ExecutiveSummaryPanel({
                 <CopyTextButton
                   text={buildCopyText(report)}
                   label="Copy Executive Summary"
+                  onCopy={() => trackReportExport("executive_summary", "copy")}
                 />
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    trackReportExport("executive_summary", "print_pdf");
+                    window.print();
+                  }}
                   className="border border-hair bg-paper px-3 py-1.5 font-mono text-xs text-ink hover:border-mute cursor-pointer"
                 >
                   Print / Save PDF
@@ -414,6 +428,12 @@ export function ExecutiveSummaryPanel({
                 href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                   `[proc0 Summary] ${report.domain} (${report.overallScore}/100)`
                 )}&body=${encodeURIComponent(buildCopyText(report))}`}
+                onClick={() =>
+                  trackEvent("contact_fallback_action", {
+                    action: "mailto",
+                    source: "executive_summary",
+                  })
+                }
                 className="inline-flex items-center justify-center border border-hair bg-paper px-4 py-2 text-xs font-semibold text-accent-text transition-colors hover:border-accent"
               >
                 Ask Ethan About These Results →

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCheckupContext } from "@/components/CheckupContext";
+import { trackEvent } from "@/lib/analytics";
 
 interface ChecklistItem {
   id: string;
@@ -99,6 +100,11 @@ export function ReadinessChecklist() {
     if (gapItems.length === 0) {
       lines.push("- Looking for an independent baseline review across all 10 controls.");
     }
+    trackEvent("attach_diagnostics", {
+      source: "readiness_checklist",
+      solid_count: solidCount,
+      gap_count: gapItems.length,
+    });
     checkupCtx.attachChecklistGaps(lines.join("\n"));
   }
 

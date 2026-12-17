@@ -7,6 +7,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
     "NEXT_PUBLIC_SITE_DOMAIN": "runprocesszero.com",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-55WRF7RPTL",
     "CONTACT_TO_EMAIL": "eknowlton@gmail.com",
     "CONTACT_FROM_EMAIL": "Process Zero <noreply@runprocesszero.com>"
   },
